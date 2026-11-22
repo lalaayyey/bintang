@@ -82,7 +82,8 @@
       font-weight: 600;
     }
 
-    .table-check td, .table-check th {
+    .table-check td,
+    .table-check th {
       vertical-align: middle;
     }
 
@@ -130,7 +131,8 @@
     <div class="container">
       <h1>LAPORAN PRAKTIKUM APLIKASI MOBILE</h1>
       <p class="mb-1"><strong>MODUL VII: List, Grid, Gambar, dan Asset pada ResepKu</strong></p>
-      <p class="small text-warning">NIM: 2411533019 &bull; Adila Bintang &bull; Kelas: Praktikum Aplikasi Mobile (DIF61145)</p>
+      <p class="small text-warning">NIM: 2411533019 &bull; Adila Bintang &bull; Kelas: Praktikum Aplikasi Mobile
+        (DIF61145)</p>
     </div>
   </section>
 
@@ -176,7 +178,10 @@
               </tr>
               <tr>
                 <th class="table-light">Sub-CPMK</th>
-                <td>CPMK-45.01 dan CPMK-45.02 &mdash; Menampilkan data dengan <code>ListView.builder</code> dan <code>GridView.builder</code>, menampilkan gambar asset dan network beserta loading dan error state, serta menggunakan custom font dan icon.</td>
+                <td>CPMK-45.01 dan CPMK-45.02 &mdash; Menampilkan data dengan <code>ListView.builder</code> dan
+                  <code>GridView.builder</code>, menampilkan gambar asset dan network beserta loading dan error state,
+                  serta menggunakan custom font dan icon.
+                </td>
               </tr>
               <tr>
                 <th class="table-light">Prasyarat Proyek</th>
@@ -189,7 +194,12 @@
         <!-- ==================== BAGIAN 1: PENDAHULUAN & RINGKASAN MATERI ==================== -->
         <h3 class="section-title">BAGIAN 1: PENDAHULUAN &amp; RINGKASAN MATERI</h3>
         <p align="justify">
-          Pada pertemuan dan modul sebelumnya, daftar resep kuliner pada aplikasi <strong>ResepKu</strong> hanya berupa deretan teks sederhana dengan representasi gambar inisial huruf di dalam <code>CircleAvatar</code>. Modul Praktikum 7 ini bertujuan memperkaya antarmuka pengguna (UI/UX) dengan menambahkan logo lokal aplikasi, tipografi kustom (<em>custom font</em>) Poppins, pemuatan foto resep secara asinkron dari internet lengkap dengan penanganan status loading dan error (fallback image), serta penyediaan tata letak multi-kolom responsif (<em>Grid View</em>) yang dapat diaktifkan bergantian dengan tampilan list melalui satu sentuhan tombol.
+          Pada pertemuan dan modul sebelumnya, daftar resep kuliner pada aplikasi <strong>ResepKu</strong> hanya berupa
+          deretan teks sederhana dengan representasi gambar inisial huruf di dalam <code>CircleAvatar</code>. Modul
+          Praktikum 7 ini bertujuan memperkaya antarmuka pengguna (UI/UX) dengan menambahkan logo lokal aplikasi,
+          tipografi kustom (<em>custom font</em>) Poppins, pemuatan foto resep secara asinkron dari internet lengkap
+          dengan penanganan status loading dan error (fallback image), serta penyediaan tata letak multi-kolom responsif
+          (<em>Grid View</em>) yang dapat diaktifkan bergantian dengan tampilan list melalui satu sentuhan tombol.
         </p>
 
         <h5 class="fw-bold text-dark mt-4">1.1 Perbandingan Karakteristik Image.asset vs Image.network</h5>
@@ -215,7 +225,9 @@
               </tr>
               <tr>
                 <td class="fw-bold">Perlu Didaftarkan</td>
-                <td><strong>Ya</strong>, wajib didaftarkan di blok <code>flutter.assets</code> file <code>pubspec.yaml</code>.</td>
+                <td><strong>Ya</strong>, wajib didaftarkan di blok <code>flutter.assets</code> file
+                  <code>pubspec.yaml</code>.
+                </td>
                 <td><strong>Tidak</strong> perlu didaftarkan di <code>pubspec.yaml</code>.</td>
               </tr>
               <tr>
@@ -225,7 +237,8 @@
               </tr>
               <tr>
                 <td class="fw-bold">Penerapan di ResepKu</td>
-                <td>Logo aplikasi (<code>assets/images/logo.png</code>) dan berkas cadangan (<code>placeholder.png</code>).</td>
+                <td>Logo aplikasi (<code>assets/images/logo.png</code>) dan berkas cadangan
+                  (<code>placeholder.png</code>).</td>
                 <td>Foto-foto hidangan resep yang dimuat secara dinamis.</td>
               </tr>
             </tbody>
@@ -265,7 +278,10 @@
         <!-- ==================== BAGIAN 2: BAGIAN A - ASSET GAMBAR DAN CUSTOM FONT ==================== -->
         <h3 class="section-title">BAGIAN 2: BAGIAN A &mdash; ASSET GAMBAR DAN CUSTOM FONT</h3>
         <p align="justify">
-          Pada Bagian A, dilakukan penyiapan direktori aset lokal <code>assets/images/</code> untuk menyimpan <code>logo.png</code> serta <code>placeholder.png</code>, dan subfolder <code>assets/fonts/</code> untuk menyimpan varian font <code>Poppins-Regular.ttf</code> (400), <code>Poppins-Medium.ttf</code> (500), serta <code>Poppins-Bold.ttf</code> (700).
+          Pada Bagian A, dilakukan penyiapan direktori aset lokal <code>assets/images/</code> untuk menyimpan
+          <code>logo.png</code> serta <code>placeholder.png</code>, dan subfolder <code>assets/fonts/</code> untuk
+          menyimpan varian font <code>Poppins-Regular.ttf</code> (400), <code>Poppins-Medium.ttf</code> (500), serta
+          <code>Poppins-Bold.ttf</code> (700).
         </p>
 
         <h5 class="fw-bold text-dark mt-4">2.1 Pendaftaran Asset pada pubspec.yaml</h5>
@@ -286,7 +302,9 @@
 
         <h5 class="fw-bold text-dark mt-4">2.2 Pemasangan Font Poppins di Tema Global (lib/main.dart)</h5>
         <p align="justify">
-          Parameter <code>fontFamily: 'Poppins'</code> diintegrasikan ke dalam <code>theme</code> maupun <code>darkTheme</code> pada <code>MaterialApp</code>, sehingga seluruh antarmuka aplikasi secara otomatis memakai tipografi Poppins dengan tetap mempertahankan fitur mode gelap dan footer identitas dari Modul 6:
+          Parameter <code>fontFamily: 'Poppins'</code> diintegrasikan ke dalam <code>theme</code> maupun
+          <code>darkTheme</code> pada <code>MaterialApp</code>, sehingga seluruh antarmuka aplikasi secara otomatis
+          memakai tipografi Poppins dengan tetap mempertahankan fitur mode gelap dan footer identitas dari Modul 6:
         </p>
         <pre><code>theme: ThemeData(
   colorSchemeSeed: Colors.deepOrange,
@@ -301,7 +319,8 @@ themeMode: context.watch&lt;ThemeProvider&gt;().mode, // Dari Latihan 1 Modul 6<
 
         <h5 class="fw-bold text-dark mt-4">2.3 Logo Aplikasi di AppBar (lib/pages/home_page.dart)</h5>
         <p align="justify">
-          Properti <code>title</code> pada <code>AppBar</code> diubah menjadi widget <code>Row</code> yang menggabungkan gambar logo lokal berukuran tinggi 32 dp dan teks nama aplikasi:
+          Properti <code>title</code> pada <code>AppBar</code> diubah menjadi widget <code>Row</code> yang menggabungkan
+          gambar logo lokal berukuran tinggi 32 dp dan teks nama aplikasi:
         </p>
         <pre><code>title: Row(
   children: [
@@ -313,16 +332,23 @@ themeMode: context.watch&lt;ThemeProvider&gt;().mode, // Dari Latihan 1 Modul 6<
 
         <!-- OUTPUT CHECKPOINT 1 -->
         <div class="text-center my-4">
-          <img src="images/modul7_checkpoint1_logo_font.jpg" alt="Checkpoint 1: Logo di AppBar dan Custom Font Poppins" class="laporan-img">
+          <img src="images/modul7_checkpoint1_logo_font.jpg" alt="Checkpoint 1: Logo di AppBar dan Custom Font Poppins"
+            class="laporan-img">
           <p class="text-secondary small mt-2">
-            <strong>Gambar 2.1 (Checkpoint 1):</strong> Antarmuka Home ResepKu menampilkan logo mangkuk oranye di AppBar dan seluruh teks telah memakai font kustom <strong>Poppins</strong> (perhatikan bentuk lengkungan huruf 'a', 'g', dan angka). Bagian bawah layar menampilkan footer identitas <code>2411533019 &bull; Adila Bintang</code>.
+            <strong>Gambar 2.1 (Checkpoint 1):</strong> Antarmuka Home ResepKu menampilkan logo mangkuk oranye di AppBar
+            dan seluruh teks telah memakai font kustom <strong>Poppins</strong> (perhatikan bentuk lengkungan huruf 'a',
+            'g', dan angka). Bagian bawah layar menampilkan footer identitas
+            <code>2411533019 &bull; Adila Bintang</code>.
           </p>
         </div>
 
         <!-- ==================== BAGIAN 3: BAGIAN B - LISTVIEW.BUILDER & FOTO RESEP ==================== -->
         <h3 class="section-title">BAGIAN 3: BAGIAN B &mdash; LISTVIEW.BUILDER DAN FOTO RESEP DARI INTERNET</h3>
         <p align="justify">
-          Untuk memastikan kode bersifat modular dan dapat digunakan kembali (<em>reusable</em>) di berbagai tampilan (list, grid, maupun halaman detail), dibuat widget khusus <code>RecipeImage</code> yang mengisolasi logika pengunduhan gambar, penanganan status tunggu (<em>loading state</em>), serta penanganan kesalahan koneksi (<em>error state</em>).
+          Untuk memastikan kode bersifat modular dan dapat digunakan kembali (<em>reusable</em>) di berbagai tampilan
+          (list, grid, maupun halaman detail), dibuat widget khusus <code>RecipeImage</code> yang mengisolasi logika
+          pengunduhan gambar, penanganan status tunggu (<em>loading state</em>), serta penanganan kesalahan koneksi
+          (<em>error state</em>).
         </p>
 
         <h5 class="fw-bold text-dark mt-4">3.1 Implementasi Reusable Widget lib/widgets/recipe_image.dart</h5>
@@ -362,7 +388,9 @@ class RecipeImage extends StatelessWidget {
 
         <h5 class="fw-bold text-dark mt-4">3.2 Implementasi Thumbnail Berfoto pada lib/widgets/recipe_tile.dart</h5>
         <p align="justify">
-          Komponen <code>CircleAvatar</code> pada <code>RecipeTile</code> diganti dengan foto berukuran 56 &times; 56 dp bersudut melengkung 8 dp menggunakan <code>ClipRRect</code>. Properti <code>cacheWidth: 168</code> diberikan karena pada kerapatan layar umum (3&times;), 56 dp setara dengan 168 pixel fisik:
+          Komponen <code>CircleAvatar</code> pada <code>RecipeTile</code> diganti dengan foto berukuran 56 &times; 56 dp
+          bersudut melengkung 8 dp menggunakan <code>ClipRRect</code>. Properti <code>cacheWidth: 168</code> diberikan
+          karena pada kerapatan layar umum (3&times;), 56 dp setara dengan 168 pixel fisik:
         </p>
         <pre><code>leading: ClipRRect(
   borderRadius: BorderRadius.circular(8),
@@ -376,7 +404,9 @@ class RecipeImage extends StatelessWidget {
 
         <h5 class="fw-bold text-dark mt-4">3.3 Implementasi ListView.builder pada lib/pages/home_page.dart</h5>
         <p align="justify">
-          Properti <code>body</code> pada <code>HomePage</code> diubah dari <code>ListView(children: [...])</code> menjadi <code>ListView.builder</code> agar proses pembangunan item bersifat <em>lazy</em> (hanya dirender saat dibutuhkan):
+          Properti <code>body</code> pada <code>HomePage</code> diubah dari <code>ListView(children: [...])</code>
+          menjadi <code>ListView.builder</code> agar proses pembangunan item bersifat <em>lazy</em> (hanya dirender saat
+          dibutuhkan):
         </p>
         <pre><code>body: ListView.builder(
   itemCount: dummyRecipes.length,
@@ -387,21 +417,29 @@ class RecipeImage extends StatelessWidget {
 
         <!-- OUTPUT CHECKPOINT 2 -->
         <div class="text-center my-4">
-          <img src="images/modul7_checkpoint2_list_thumbnail.jpg" alt="Checkpoint 2: Home dengan Thumbnail Foto Resep dari Internet" class="laporan-img">
+          <img src="images/modul7_checkpoint2_list_thumbnail.jpg"
+            alt="Checkpoint 2: Home dengan Thumbnail Foto Resep dari Internet" class="laporan-img">
           <p class="text-secondary small mt-2">
-            <strong>Gambar 3.1 (Checkpoint 2):</strong> Tampilan Home dalam mode <code>ListView.builder</code> di mana setiap resep (Margherita Pizza, Stir-Fry, Cookies, Alfredo, Mango Salsa, Salad) menampilkan thumbnail foto hidangan beresolusi tajam dari internet lengkap dengan footer identitas <code>2411533019 &bull; Adila Bintang</code>.
+            <strong>Gambar 3.1 (Checkpoint 2):</strong> Tampilan Home dalam mode <code>ListView.builder</code> di mana
+            setiap resep (Margherita Pizza, Stir-Fry, Cookies, Alfredo, Mango Salsa, Salad) menampilkan thumbnail foto
+            hidangan beresolusi tajam dari internet lengkap dengan footer identitas
+            <code>2411533019 &bull; Adila Bintang</code>.
           </p>
         </div>
 
         <!-- ==================== BAGIAN 4: BAGIAN C - GRIDVIEW & TOMBOL GANTI TAMPILAN ==================== -->
         <h3 class="section-title">BAGIAN 4: BAGIAN C &mdash; GRIDVIEW DAN TOMBOL GANTI TAMPILAN</h3>
         <p align="justify">
-          Bagian C mengimplementasikan tata letak alternatif berupa kisi kartu (<em>Grid Card</em>). <code>HomePage</code> dikonversi menjadi <code>StatefulWidget</code> yang menyimpan state lokal <code>bool _isGrid = false;</code> (<em>ephemeral state</em>).
+          Bagian C mengimplementasikan tata letak alternatif berupa kisi kartu (<em>Grid Card</em>).
+          <code>HomePage</code> dikonversi menjadi <code>StatefulWidget</code> yang menyimpan state lokal
+          <code>bool _isGrid = false;</code> (<em>ephemeral state</em>).
         </p>
 
         <h5 class="fw-bold text-dark mt-4">4.1 Implementasi Kartu Grid lib/widgets/recipe_grid_card.dart</h5>
         <p align="justify">
-          Widget <code>RecipeGridCard</code> memanfaatkan <code>Card(clipBehavior: Clip.antiAlias)</code> agar gambar terpotong rapi mengikuti lekukan sudut kartu, serta <code>Stack</code> dengan <code>Positioned</code> untuk menempatkan tombol love favorit di pojok kanan atas foto:
+          Widget <code>RecipeGridCard</code> memanfaatkan <code>Card(clipBehavior: Clip.antiAlias)</code> agar gambar
+          terpotong rapi mengikuti lekukan sudut kartu, serta <code>Stack</code> dengan <code>Positioned</code> untuk
+          menempatkan tombol love favorit di pojok kanan atas foto:
         </p>
         <pre><code>import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -475,7 +513,8 @@ class RecipeGridCard extends StatelessWidget {
   }
 }</code></pre>
 
-        <h5 class="fw-bold text-dark mt-4">4.2 Penggantian Tampilan Dinamis pada HomePage (lib/pages/home_page.dart)</h5>
+        <h5 class="fw-bold text-dark mt-4">4.2 Penggantian Tampilan Dinamis pada HomePage (lib/pages/home_page.dart)
+        </h5>
         <pre><code>// Tombol toggle di AppBar actions
 IconButton(
   tooltip: _isGrid ? 'Tampilan list' : 'Tampilan grid',
@@ -505,37 +544,53 @@ Widget _buildGrid() {
 
         <!-- OUTPUT CHECKPOINT 3 -->
         <div class="text-center my-4">
-          <img src="images/modul7_checkpoint3_grid_view.jpg" alt="Checkpoint 3: Home dalam Tampilan Grid Dua Kolom" class="laporan-img">
+          <img src="images/modul7_checkpoint3_grid_view.jpg" alt="Checkpoint 3: Home dalam Tampilan Grid Dua Kolom"
+            class="laporan-img">
           <p class="text-secondary small mt-2">
-            <strong>Gambar 4.1 (Checkpoint 3):</strong> Tampilan Home dalam mode <code>GridView.builder</code> (dua kolom kartu berfoto dengan rasio aspek 3:4). Tombol toggle di AppBar berubah menjadi ikon list (<code>Icons.view_list</code>) dan footer identitas <code>2411533019 &bull; Adila Bintang</code> tetap tampil di bagian bawah.
+            <strong>Gambar 4.1 (Checkpoint 3):</strong> Tampilan Home dalam mode <code>GridView.builder</code> (dua
+            kolom kartu berfoto dengan rasio aspek 3:4). Tombol toggle di AppBar berubah menjadi ikon list
+            (<code>Icons.view_list</code>) dan footer identitas <code>2411533019 &bull; Adila Bintang</code> tetap
+            tampil di bagian bawah.
           </p>
         </div>
 
         <!-- ==================== BAGIAN 5: LANGKAH C.3 - PERHITUNGAN ==================== -->
         <h3 class="section-title">BAGIAN 5: LANGKAH C.3 &mdash; PERHITUNGAN MATEMATIS UKURAN KARTU GRID</h3>
         <p align="justify">
-          Berdasarkan instruksi pada <strong>Langkah C.3 Modul 7</strong>, dilakukan penghitungan dimensi fisik lebar dan tinggi setiap kartu grid pada perangkat smartphone dengan asumsi lebar layar standar sebesar <strong>360 dp</strong>.
+          Berdasarkan instruksi pada <strong>Langkah C.3 Modul 7</strong>, dilakukan penghitungan dimensi fisik lebar
+          dan tinggi setiap kartu grid pada perangkat smartphone dengan asumsi lebar layar standar sebesar <strong>360
+            dp</strong>.
         </p>
 
         <div class="calc-box">
-          <h6 class="fw-bold text-primary mb-2"><i class="bi bi-calculator me-1"></i> Langkah-Langkah Perhitungan Rinci:</h6>
+          <h6 class="fw-bold text-primary mb-2"><i class="bi bi-calculator me-1"></i> Langkah-Langkah Perhitungan Rinci:
+          </h6>
           <ol class="mb-0">
-            <li class="mb-1"><strong>Lebar Layar Total ($W_{\text{screen}}$):</strong> Ditetapkan sebesar $360\text{ dp}$.</li>
-            <li class="mb-1"><strong>Padding Luar GridView:</strong> Diberikan <code>padding: const EdgeInsets.all(8)</code>, yang berarti terdapat margin $8\text{ dp}$ pada sisi kiri dan $8\text{ dp}$ pada sisi kanan layar. Total padding horizontal:
+            <li class="mb-1"><strong>Lebar Layar Total ($W_{\text{screen}}$):</strong> Ditetapkan sebesar $360\text{
+              dp}$.</li>
+            <li class="mb-1"><strong>Padding Luar GridView:</strong> Diberikan
+              <code>padding: const EdgeInsets.all(8)</code>, yang berarti terdapat margin $8\text{ dp}$ pada sisi kiri
+              dan $8\text{ dp}$ pada sisi kanan layar. Total padding horizontal:
               <br>$$\text{Padding Horizontal} = 8\text{ dp} + 8\text{ dp} = 16\text{ dp}$$
             </li>
-            <li class="mb-1"><strong>Sisa Ruang Bersih Grid:</strong> Ruang yang tersisa untuk seluruh kartu dan spasi adalah:
+            <li class="mb-1"><strong>Sisa Ruang Bersih Grid:</strong> Ruang yang tersisa untuk seluruh kartu dan spasi
+              adalah:
               <br>$$W_{\text{tersedia}} = 360\text{ dp} - 16\text{ dp} = 344\text{ dp}$$
             </li>
-            <li class="mb-1"><strong>Jarak Antar Kolom (crossAxisSpacing):</strong> Untuk $N = 2$ kolom kartu, terdapat $N - 1 = 1$ celah spasi antarkolom berukuran $8\text{ dp}$ (<code>crossAxisSpacing: 8</code>).</li>
+            <li class="mb-1"><strong>Jarak Antar Kolom (crossAxisSpacing):</strong> Untuk $N = 2$ kolom kartu, terdapat
+              $N - 1 = 1$ celah spasi antarkolom berukuran $8\text{ dp}$ (<code>crossAxisSpacing: 8</code>).</li>
             <li class="mb-1"><strong>Lebar Total Gabungan Kedua Kartu:</strong>
               <br>$$W_{\text{kartu\_total}} = 344\text{ dp} - 8\text{ dp} = 336\text{ dp}$$
             </li>
-            <li class="mb-1"><strong>Lebar Masing-Masing Kartu ($W_{\text{kartu}}$):</strong> Karena dibagi rata untuk 2 kolom:
+            <li class="mb-1"><strong>Lebar Masing-Masing Kartu ($W_{\text{kartu}}$):</strong> Karena dibagi rata untuk 2
+              kolom:
               <br>$$W_{\text{kartu}} = \frac{336\text{ dp}}{2} = \mathbf{168\text{ dp}}$$
             </li>
-            <li class="mb-1"><strong>Tinggi Masing-Masing Kartu ($H_{\text{kartu}}$):</strong> Menggunakan parameter <code>childAspectRatio: 3 / 4</code> di mana $\text{childAspectRatio} = \frac{\text{Lebar}}{\text{Tinggi}} = \frac{3}{4} = 0.75$:
-              <br>$$H_{\text{kartu}} = \frac{W_{\text{kartu}}}{\text{childAspectRatio}} = \frac{168\text{ dp}}{3 / 4} = 168 \times \frac{4}{3} = \mathbf{224\text{ dp}}$$
+            <li class="mb-1"><strong>Tinggi Masing-Masing Kartu ($H_{\text{kartu}}$):</strong> Menggunakan parameter
+              <code>childAspectRatio: 3 / 4</code> di mana $\text{childAspectRatio} = \frac{\text{Lebar}}{\text{Tinggi}}
+              = \frac{3}{4} = 0.75$:
+              <br>$$H_{\text{kartu}} = \frac{W_{\text{kartu}}}{\text{childAspectRatio}} = \frac{168\text{ dp}}{3 / 4} =
+              168 \times \frac{4}{3} = \mathbf{224\text{ dp}}$$
             </li>
           </ol>
         </div>
@@ -564,7 +619,12 @@ Widget _buildGrid() {
         <!-- ==================== BAGIAN 6: BAGIAN D - PENGUJIAN DAN TABEL SKENARIO ==================== -->
         <h3 class="section-title">BAGIAN 6: BAGIAN D &mdash; FOTO HALAMAN DETAIL &amp; TABEL UJI SKENARIO</h3>
         <p align="justify">
-          Pada berkas <code>lib/pages/detail_page.dart</code>, widget <code>RecipeImage</code> disematkan sebagai elemen pertama di dalam <code>ListView</code> dengan bingkai melengkung 16 dp dan rasio aspek sinematik 16:9 menggunakan <code>ClipRRect(borderRadius: BorderRadius.circular(16), child: AspectRatio(aspectRatio: 16 / 9, child: RecipeImage(url: recipe.image)))</code>. Pada halaman detail ini <code>cacheWidth</code> tidak disetel karena foto ditampilkan hampir selebar layar perangkat.
+          Pada berkas <code>lib/pages/detail_page.dart</code>, widget <code>RecipeImage</code> disematkan sebagai elemen
+          pertama di dalam <code>ListView</code> dengan bingkai melengkung 16 dp dan rasio aspek sinematik 16:9
+          menggunakan
+          <code>ClipRRect(borderRadius: BorderRadius.circular(16), child: AspectRatio(aspectRatio: 16 / 9, child: RecipeImage(url: recipe.image)))</code>.
+          Pada halaman detail ini <code>cacheWidth</code> tidak disetel karena foto ditampilkan hampir selebar layar
+          perangkat.
         </p>
 
         <h5 class="fw-bold text-dark mt-4">6.1 Tabel Pengujian Aplikasi (Langkah D.2)</h5>
@@ -592,7 +652,8 @@ Widget _buildGrid() {
               <tr>
                 <td class="text-center fw-bold">2</td>
                 <td>Tekan tombol grid di AppBar</td>
-                <td>Resep tampil sebagai kartu dua kolom; ikon tombol berubah menjadi ikon list (<code>Icons.view_list</code>)</td>
+                <td>Resep tampil sebagai kartu dua kolom; ikon tombol berubah menjadi ikon list
+                  (<code>Icons.view_list</code>)</td>
                 <td class="text-center text-success fw-bold"><i class="bi bi-check-circle-fill me-1"></i> Sesuai</td>
               </tr>
               <tr>
@@ -628,35 +689,64 @@ Widget _buildGrid() {
 
         <div class="card bg-light border-0 p-3 mb-3">
           <p class="fw-bold mb-1 text-dark">
-            1. Pada skenario 3 dan 4 Langkah D.2, status favorit tetap sama walaupun tampilan berganti dari grid ke list. Padahal RecipeGridCard dan RecipeTile adalah dua widget yang berbeda. Jelaskan mengapa, dengan mengaitkannya pada Modul 6!
+            1. Pada skenario 3 dan 4 Langkah D.2, status favorit tetap sama walaupun tampilan berganti dari grid ke
+            list. Padahal RecipeGridCard dan RecipeTile adalah dua widget yang berbeda. Jelaskan mengapa, dengan
+            mengaitkannya pada Modul 6!
           </p>
           <p class="mb-0 text-muted" align="justify">
-            <strong>Jawaban:</strong> Hal tersebut terjadi karena status favorit dikelola di tingkat aplikasi (<em>app-wide state / global state</em>) melalui <code>FavoriteProvider</code> yang dipasang di pucuk hierarki widget (<code>MultiProvider</code> pada <code>main.dart</code>) sebagaimana dirancang pada Modul 6. Baik <code>RecipeTile</code> maupun <code>RecipeGridCard</code> tidak menyimpan status favorit di dalam memori internalnya masing-masing, melainkan sama-sama bertindak sebagai konsumen yang mengamati sumber kebenaran data tunggal (<em>Single Source of Truth</em>) via <code>context.watch&lt;FavoriteProvider&gt;().isFavorite(recipe)</code>. Ketika variabel lokal <code>_isGrid</code> pada <code>HomePage</code> berubah melalui <code>setState()</code>, widget lama dibuang dari tree dan widget baru dibuat ulang, namun widget baru tersebut tetap membaca instance <code>FavoriteProvider</code> yang sama di memori. Oleh karena itu, status favorit tetap konsisten dan tidak hilang saat pengguna beralih antara tampilan list dan grid.
+            <strong>Jawaban:</strong> Hal tersebut terjadi karena status favorit dikelola di tingkat aplikasi
+            (<em>app-wide state / global state</em>) melalui <code>FavoriteProvider</code> yang dipasang di pucuk
+            hierarki widget (<code>MultiProvider</code> pada <code>main.dart</code>) sebagaimana dirancang pada Modul 6.
+            Baik <code>RecipeTile</code> maupun <code>RecipeGridCard</code> tidak menyimpan status favorit di dalam
+            memori internalnya masing-masing, melainkan sama-sama bertindak sebagai konsumen yang mengamati sumber
+            kebenaran data tunggal (<em>Single Source of Truth</em>) via
+            <code>context.watch&lt;FavoriteProvider&gt;().isFavorite(recipe)</code>. Ketika variabel lokal
+            <code>_isGrid</code> pada <code>HomePage</code> berubah melalui <code>setState()</code>, widget lama dibuang
+            dari tree dan widget baru dibuat ulang, namun widget baru tersebut tetap membaca instance
+            <code>FavoriteProvider</code> yang sama di memori. Oleh karena itu, status favorit tetap konsisten dan tidak
+            hilang saat pengguna beralih antara tampilan list dan grid.
           </p>
         </div>
 
         <div class="card bg-light border-0 p-3 mb-3">
           <p class="fw-bold mb-1 text-dark">
-            2. Di dalam loadingBuilder terdapat baris <code>if (loadingProgress == null) return child;</code>. Apa yang akan tampil jika baris tersebut dihapus? Jelaskan alasannya!
+            2. Di dalam loadingBuilder terdapat baris <code>if (loadingProgress == null) return child;</code>. Apa yang
+            akan tampil jika baris tersebut dihapus? Jelaskan alasannya!
           </p>
           <p class="mb-0 text-muted" align="justify">
-            <strong>Jawaban:</strong> Jika baris tersebut dihapus, maka foto asli dari internet <strong>tidak akan pernah muncul di layar</strong>, dan widget akan terus-menerus menampilkan tampilan loading (wadah <code>ColoredBox</code> dengan ikon <code>Icons.restaurant_menu</code>). Alasannya, mekanisme kerja <code>loadingBuilder</code> pada Flutter memanggil fungsi callback secara berkala selama berkas gambar sedang diunduh (di mana <code>loadingProgress</code> berisi objek progres byte unduhan), dan akan memanggilnya satu kali terakhir dengan nilai <code>loadingProgress == null</code> saat proses pengunduhan dan decoding telah selesai sempurna. Argumen <code>child</code> merupakan widget gambar asli yang sudah selesai di-render. Jika kondisi <code>if (loadingProgress == null) return child;</code> dihilangkan, maka meskipun pengunduhan gambar telah 100% selesai, fungsi akan terus mengeksekusi baris di bawahnya yang mengembalikan widget loading.
+            <strong>Jawaban:</strong> Jika baris tersebut dihapus, maka foto asli dari internet <strong>tidak akan
+              pernah muncul di layar</strong>, dan widget akan terus-menerus menampilkan tampilan loading (wadah
+            <code>ColoredBox</code> dengan ikon <code>Icons.restaurant_menu</code>). Alasannya, mekanisme kerja
+            <code>loadingBuilder</code> pada Flutter memanggil fungsi callback secara berkala selama berkas gambar
+            sedang diunduh (di mana <code>loadingProgress</code> berisi objek progres byte unduhan), dan akan
+            memanggilnya satu kali terakhir dengan nilai <code>loadingProgress == null</code> saat proses pengunduhan
+            dan decoding telah selesai sempurna. Argumen <code>child</code> merupakan widget gambar asli yang sudah
+            selesai di-render. Jika kondisi <code>if (loadingProgress == null) return child;</code> dihilangkan, maka
+            meskipun pengunduhan gambar telah 100% selesai, fungsi akan terus mengeksekusi baris di bawahnya yang
+            mengembalikan widget loading.
           </p>
         </div>
 
         <div class="card bg-light border-0 p-3 mb-3">
           <p class="fw-bold mb-1 text-dark">
-            3. Hitung berapa pixel foto thumbnail yang di-decode dengan dan tanpa cacheWidth: 168, jika foto asli dari server berukuran 1200 &times; 800 pixel. Apa akibatnya bagi memory ketika datanya menjadi 50 resep pada Modul 8?
+            3. Hitung berapa pixel foto thumbnail yang di-decode dengan dan tanpa cacheWidth: 168, jika foto asli dari
+            server berukuran 1200 &times; 800 pixel. Apa akibatnya bagi memory ketika datanya menjadi 50 resep pada
+            Modul 8?
           </p>
           <div class="mb-0 text-muted" align="justify">
             <strong>Jawaban:</strong>
             <ul>
               <li>
-                <strong>Tanpa <code>cacheWidth</code>:</strong> Flutter men-decode gambar sesuai dimensi resolusi aslinya dari server, yaitu $1200 \times 800\text{ pixel} = \mathbf{960.000\text{ pixel}}$. Menggunakan format warna standar ARGB_8888 (4 byte per pixel), kebutuhan memori RAM untuk satu gambar adalah:
+                <strong>Tanpa <code>cacheWidth</code>:</strong> Flutter men-decode gambar sesuai dimensi resolusi
+                aslinya dari server, yaitu $1200 \times 800\text{ pixel} = \mathbf{960.000\text{ pixel}}$. Menggunakan
+                format warna standar ARGB_8888 (4 byte per pixel), kebutuhan memori RAM untuk satu gambar adalah:
                 <br>$$960.000 \times 4\text{ byte} = 3.840.000\text{ byte} \approx \mathbf{3,84\text{ MB}}$$
               </li>
               <li>
-                <strong>Dengan <code>cacheWidth: 168</code>:</strong> Flutter men-decode lebar gambar menjadi 168 pixel dan secara otomatis menyesuaikan tingginya dengan menjaga rasio aspek asli ($1200 : 800 = 3 : 2$), sehingga tinggi decode menjadi $168 \times \frac{800}{1200} = 112\text{ pixel}$. Jumlah pixel yang didecode hanya:
+                <strong>Dengan <code>cacheWidth: 168</code>:</strong> Flutter men-decode lebar gambar menjadi 168 pixel
+                dan secara otomatis menyesuaikan tingginya dengan menjaga rasio aspek asli ($1200 : 800 = 3 : 2$),
+                sehingga tinggi decode menjadi $168 \times \frac{800}{1200} = 112\text{ pixel}$. Jumlah pixel yang
+                didecode hanya:
                 <br>$$168 \times 112 = \mathbf{18.816\text{ pixel}}$$
                 Kebutuhan memori RAM untuk satu gambar berkurang drastis menjadi:
                 <br>$$18.816 \times 4\text{ byte} = 75.264\text{ byte} \approx \mathbf{75,26\text{ KB}}$$
@@ -664,8 +754,13 @@ Widget _buildGrid() {
               <li>
                 <strong>Dampak Memory pada 50 Resep (Modul 8):</strong>
                 <br>&bull; Tanpa cacheWidth: $50 \times 3,84\text{ MB} \approx \mathbf{192\text{ MB RAM}}$.
-                <br>&bull; Dengan cacheWidth: $50 \times 75,26\text{ KB} \approx \mathbf{3,76\text{ MB RAM}}$ (penghematan mencapai $\mathbf{\approx 98\%}$).
-                <br><strong>Akibat bagi Memory:</strong> Tanpa <code>cacheWidth</code>, alokasi memori RAM membengkak sangat drastis hanya untuk thumbnail berukuran kecil. Hal ini memicu kerja berat pada Garbage Collection (GC) perangkat, menimbulkan penurunan frame rate (<em>jank / stuttering</em>) ketika pengguna menggulir daftar resep, serta berpotensi besar menyebabkan aplikasi crash akibat <em>Out of Memory (OOM)</em> pada perangkat dengan spesifikasi RAM terbatas.
+                <br>&bull; Dengan cacheWidth: $50 \times 75,26\text{ KB} \approx \mathbf{3,76\text{ MB RAM}}$
+                (penghematan mencapai $\mathbf{\approx 98\%}$).
+                <br><strong>Akibat bagi Memory:</strong> Tanpa <code>cacheWidth</code>, alokasi memori RAM membengkak
+                sangat drastis hanya untuk thumbnail berukuran kecil. Hal ini memicu kerja berat pada Garbage Collection
+                (GC) perangkat, menimbulkan penurunan frame rate (<em>jank / stuttering</em>) ketika pengguna menggulir
+                daftar resep, serta berpotensi besar menyebabkan aplikasi crash akibat <em>Out of Memory (OOM)</em> pada
+                perangkat dengan spesifikasi RAM terbatas.
               </li>
             </ul>
           </div>
@@ -673,21 +768,36 @@ Widget _buildGrid() {
 
         <div class="card bg-light border-0 p-3 mb-3">
           <p class="fw-bold mb-1 text-dark">
-            4. Logo memakai Image.asset, sedangkan foto resep memakai Image.network. Mengapa logo tidak sebaiknya diambil dari internet, dan mengapa foto resep tidak dimasukkan ke asset?
+            4. Logo memakai Image.asset, sedangkan foto resep memakai Image.network. Mengapa logo tidak sebaiknya
+            diambil dari internet, dan mengapa foto resep tidak dimasukkan ke asset?
           </p>
           <p class="mb-0 text-muted" align="justify">
             <strong>Jawaban:</strong>
-            <br><strong>1. Mengapa Logo Menggunakan <code>Image.asset</code>:</strong> Logo merupakan identitas visual permanen aplikasi (<em>branding element</em>) yang bersifat statis, berukuran kecil, dan wajib langsung tampil seketika saat aplikasi dibuka (<em>zero-latency</em>) dalam kondisi apa pun, termasuk saat pengguna sedang luring (<em>offline</em>). Jika logo diambil via internet, saat koneksi lambat atau terputus logo akan kosong atau berkedip (<em>flicker</em>), yang dapat menurunkan profesionalitas antarmuka dan merusak pengalaman pengguna (UX).
-            <br><strong>2. Mengapa Foto Resep Tidak Dijadikan Asset:</strong> Foto resep merupakan data konten yang dinamis, berskala besar, dan dapat terus bertambah banyak secara berkala (puluhan hingga ribuan resep). Apabila seluruh foto resep dimasukkan ke dalam aset proyek, ukuran berkas installer aplikasi (APK/AAB) akan membengkak luar biasa besar (<em>app bloat</em>) yang memboroskan ruang penyimpanan perangkat dan kuota unduhan pengguna. Selain itu, setiap ada penambahan atau pembaruan resep baru, pengembang terpaksa harus mengunggah pembaruan versi aplikasi secara penuh ke Play Store, padahal dengan <code>Image.network</code> data cukup diperbarui di sisi server/API.
+            <br><strong>1. Mengapa Logo Menggunakan <code>Image.asset</code>:</strong> Logo merupakan identitas visual
+            permanen aplikasi (<em>branding element</em>) yang bersifat statis, berukuran kecil, dan wajib langsung
+            tampil seketika saat aplikasi dibuka (<em>zero-latency</em>) dalam kondisi apa pun, termasuk saat pengguna
+            sedang luring (<em>offline</em>). Jika logo diambil via internet, saat koneksi lambat atau terputus logo
+            akan kosong atau berkedip (<em>flicker</em>), yang dapat menurunkan profesionalitas antarmuka dan merusak
+            pengalaman pengguna (UX).
+            <br><strong>2. Mengapa Foto Resep Tidak Dijadikan Asset:</strong> Foto resep merupakan data konten yang
+            dinamis, berskala besar, dan dapat terus bertambah banyak secara berkala (puluhan hingga ribuan resep).
+            Apabila seluruh foto resep dimasukkan ke dalam aset proyek, ukuran berkas installer aplikasi (APK/AAB) akan
+            membengkak luar biasa besar (<em>app bloat</em>) yang memboroskan ruang penyimpanan perangkat dan kuota
+            unduhan pengguna. Selain itu, setiap ada penambahan atau pembaruan resep baru, pengembang terpaksa harus
+            mengunggah pembaruan versi aplikasi secara penuh ke Play Store, padahal dengan <code>Image.network</code>
+            data cukup diperbarui di sisi server/API.
           </p>
         </div>
 
         <!-- ==================== BAGIAN 8: IMPLEMENTASI LATIHAN MANDIRI ==================== -->
         <h3 class="section-title">BAGIAN 8: IMPLEMENTASI LATIHAN MANDIRI &amp; FITUR TAMBAHAN</h3>
 
-        <h5 class="fw-bold text-dark mt-4">8.1 Latihan 1 (Wajib) &mdash; Filter Kategori Cuisine Menggunakan ChoiceChip</h5>
+        <h5 class="fw-bold text-dark mt-4">8.1 Latihan 1 (Wajib) &mdash; Filter Kategori Cuisine Menggunakan ChoiceChip
+        </h5>
         <p align="justify">
-          Pada latihan pertama, ditambahkan filter kategori hidangan (<em>cuisine</em>) horizontal yang fleksibel tepat di bawah AppBar <code>HomePage</code>. Kategori diekstrak secara otomatis dari dataset resep unik tanpa di-hardcode:
+          Pada latihan pertama, ditambahkan filter kategori hidangan (<em>cuisine</em>) horizontal yang fleksibel tepat
+          di bawah AppBar <code>HomePage</code>. Kategori diekstrak secara otomatis dari dataset resep unik tanpa
+          di-hardcode:
         </p>
         <pre><code>// 1. State filter di _HomePageState
 String? _selectedCuisine; // null berarti menampilkan semua cuisine
@@ -736,9 +846,13 @@ Column(
   ],
 )</code></pre>
 
-        <h5 class="fw-bold text-dark mt-4">8.2 Latihan 2 (Wajib) &mdash; Halaman Favorit yang Lebih Rapi (ListView.separated &amp; Dismissible)</h5>
+        <h5 class="fw-bold text-dark mt-4">8.2 Latihan 2 (Wajib) &mdash; Halaman Favorit yang Lebih Rapi
+          (ListView.separated &amp; Dismissible)</h5>
         <p align="justify">
-          Halaman <code>FavoritePage</code> (<code>lib/pages/favorite_page.dart</code>) ditingkatkan menggunakan pemisah garis halus <code>ListView.separated</code>, thumbnail <code>RecipeImage</code>, aksi geser kiri untuk menghapus (<code>Dismissible</code>) disertai notifikasi <code>SnackBar</code>, serta tetap mempertahankan tombol hapus semua dari Modul 6:
+          Halaman <code>FavoritePage</code> (<code>lib/pages/favorite_page.dart</code>) ditingkatkan menggunakan pemisah
+          garis halus <code>ListView.separated</code>, thumbnail <code>RecipeImage</code>, aksi geser kiri untuk
+          menghapus (<code>Dismissible</code>) disertai notifikasi <code>SnackBar</code>, serta tetap mempertahankan
+          tombol hapus semua dari Modul 6:
         </p>
         <pre><code>ListView.separated(
   itemCount: favoriteRecipes.length,
@@ -784,9 +898,12 @@ Column(
   },
 )</code></pre>
 
-        <h5 class="fw-bold text-dark mt-4">8.3 Latihan 3 (Bonus) &mdash; Efek Foto Mengecil Saat Di-scroll (SliverAppBar &amp; FlexibleSpaceBar)</h5>
+        <h5 class="fw-bold text-dark mt-4">8.3 Latihan 3 (Bonus) &mdash; Efek Foto Mengecil Saat Di-scroll (SliverAppBar
+          &amp; FlexibleSpaceBar)</h5>
         <p align="justify">
-          Sebagai nilai tambah implementasi, halaman detail dirombak menggunakan <code>CustomScrollView</code> dengan komponen <code>SliverAppBar</code>. Foto resep diposisikan pada <code>FlexibleSpaceBar</code> yang mengecil dan menjadi app bar tersemat (<em>pinned</em>) saat pengguna menggulir rincian bahan resep:
+          Sebagai nilai tambah implementasi, halaman detail dirombak menggunakan <code>CustomScrollView</code> dengan
+          komponen <code>SliverAppBar</code>. Foto resep diposisikan pada <code>FlexibleSpaceBar</code> yang mengecil
+          dan menjadi app bar tersemat (<em>pinned</em>) saat pengguna menggulir rincian bahan resep:
         </p>
         <pre><code>CustomScrollView(
   slivers: [
@@ -837,13 +954,22 @@ Column(
         <h3 class="section-title">BAGIAN 9: KESIMPULAN</h3>
         <ol align="justify">
           <li class="mb-2">
-            <strong>Pemanfaatan Asset dan Custom Font</strong>: Pendaftaran asset pada <code>pubspec.yaml</code> dan integrasi <code>fontFamily</code> pada tema global <code>ThemeData</code> menghasilkan antarmuka aplikasi yang seragam, berkarakter, dan profesional tanpa menimbulkan redundansi kode penataan gaya.
+            <strong>Pemanfaatan Asset dan Custom Font</strong>: Pendaftaran asset pada <code>pubspec.yaml</code> dan
+            integrasi <code>fontFamily</code> pada tema global <code>ThemeData</code> menghasilkan antarmuka aplikasi
+            yang seragam, berkarakter, dan profesional tanpa menimbulkan redundansi kode penataan gaya.
           </li>
           <li class="mb-2">
-            <strong>Efisiensi dan Ketahanan Komponen Gambar</strong>: Penggunaan widget modular <code>RecipeImage</code> dengan parameter <code>cacheWidth</code> terbukti menghemat alokasi memori RAM hingga lebih dari 95% dibandingkan decoding gambar resolusi penuh. Pemasangan <code>loadingBuilder</code> dan <code>errorBuilder</code> memastikan aplikasi tetap stabil, elegan, dan ramah pengguna sekalipun saat koneksi internet terputus.
+            <strong>Efisiensi dan Ketahanan Komponen Gambar</strong>: Penggunaan widget modular <code>RecipeImage</code>
+            dengan parameter <code>cacheWidth</code> terbukti menghemat alokasi memori RAM hingga lebih dari 95%
+            dibandingkan decoding gambar resolusi penuh. Pemasangan <code>loadingBuilder</code> dan
+            <code>errorBuilder</code> memastikan aplikasi tetap stabil, elegan, dan ramah pengguna sekalipun saat
+            koneksi internet terputus.
           </li>
           <li class="mb-2">
-            <strong>Kombinasi State Lokal dan Global</strong>: Penggunaan <code>setState()</code> untuk alih tampilan (List/Grid) dan filter kategori (Cuisine) membuktikan efisiensi state lokal pada tingkat halaman, sementara <code>Provider</code> menjamin persistensi status data favorit lintas widget (<code>RecipeTile</code> dan <code>RecipeGridCard</code>) secara konsisten dan terintegrasi.
+            <strong>Kombinasi State Lokal dan Global</strong>: Penggunaan <code>setState()</code> untuk alih tampilan
+            (List/Grid) dan filter kategori (Cuisine) membuktikan efisiensi state lokal pada tingkat halaman, sementara
+            <code>Provider</code> menjamin persistensi status data favorit lintas widget (<code>RecipeTile</code> dan
+            <code>RecipeGridCard</code>) secara konsisten dan terintegrasi.
           </li>
         </ol>
 
@@ -856,6 +982,9 @@ Column(
         </a>
         <a href="laporan_appsmobile6.html" class="btn btn-outline-dark rounded-3 px-4 py-2">
           <i class="bi bi-layers me-2"></i> Buka Laporan Modul 6
+        </a>
+        <a href="laporan_appsmobile8.html" class="btn btn-outline-dark rounded-3 px-4 py-2">
+          <i class="bi bi-layers me-2"></i> Buka Laporan Modul 8
         </a>
         <a href="https://github.com/lalaayyey/2411533019_Kelasb_AppMob_ResepKu" target="_blank"
           class="btn btn-dark rounded-3 px-4 py-2">

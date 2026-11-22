@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laporan Praktikum Aplikasi Mobile - Modul 8 | MyPortfolio</title>
+
+  <!-- BOOTSTRAP CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/custom.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+  <style>
+    body {
+      background-color: #f8f9fa;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: #212529;
+    }
+
+    .hero-section {
+      padding: 120px 0 80px;
+      text-align: center;
+      color: white;
+      background: linear-gradient(135deg, #000 20%, #333 100%);
+    }
+
+    .hero-section h1 {
+      font-size: 38px;
+      font-weight: 700;
+    }
+
+    .hero-section p {
+      font-size: 18px;
+      opacity: .85;
+    }
+
+    .laporan-card {
+      border: none;
+      border-radius: 15px;
+      transition: all .3s ease;
+      background: #ffffff;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    }
+
+    .laporan-img {
+      border-radius: 12px;
+      width: 100%;
+      max-width: 360px;
+      margin: 15px auto;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+      display: block;
+      border: 1px solid #dee2e6;
+    }
+
+    .laporan-img-wide {
+      border-radius: 12px;
+      width: 100%;
+      max-width: 800px;
+      margin: 15px auto;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+      display: block;
+      border: 1px solid #dee2e6;
+    }
+
+    pre {
+      background: #212529;
+      color: #f8f9fa;
+      padding: 18px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+
+    code {
+      font-family: Consolas, "Courier New", monospace;
+    }
+
+    .section-title {
+      border-left: 5px solid #fd7e14;
+      padding-left: 14px;
+      margin-top: 36px;
+      margin-bottom: 20px;
+      font-weight: 700;
+      color: #212529;
+    }
+
+    .table-check td,
+    .table-check th {
+      vertical-align: middle;
+    }
+
+    .note-box {
+      background-color: #fff8f2;
+      border-left: 4px solid #fd7e14;
+      padding: 16px 20px;
+      border-radius: 0 10px 10px 0;
+      margin: 16px 0;
+    }
+
+    .student-reflection-box {
+      background-color: #f1f8ff;
+      border-left: 4px solid #0d6efd;
+      padding: 18px 22px;
+      border-radius: 0 10px 10px 0;
+      margin: 18px 0;
+    }
+
+    footer {
+      margin-top: 80px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">
+        MyPortfolio <i class="bi bi-house fs-4 text-warning"></i>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="portfolio.html">Portfolio</a></li>
+          <li class="nav-item"><a class="nav-link active fw-bold" href="laporan.html">Laporan</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero-section">
+    <div class="container">
+      <h1>LAPORAN PRAKTIKUM APLIKASI MOBILE</h1>
+      <p class="mb-1"><strong>MODUL VIII: HTTP Request dan Integrasi API pada ResepKu</strong></p>
+      <p class="small text-warning">NIM: 2411533019 &bull; Adila Bintang &bull; Kelas: Praktikum Aplikasi Mobile (DIF61145)</p>
+    </div>
+  </section>
+
+  <!-- KONTEN LAPORAN -->
+  <section class="py-5">
+    <div class="container">
+
+      <div class="card laporan-card p-4 p-md-5 mb-4">
+
+        <!-- HEADER KARTU LAPORAN -->
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4 pb-3 border-bottom">
+          <div class="d-flex align-items-center gap-2">
+            <span class="badge bg-dark fs-6 px-3 py-2">Flutter / REST API</span>
+            <span class="badge bg-warning text-dark fs-6 px-3 py-2">Modul 8</span>
+          </div>
+          <div class="d-flex gap-2">
+            <a href="https://github.com/lalaayyey/2411533019_Kelasb_AppMob_ResepKu" target="_blank"
+              class="btn btn-dark rounded-pill px-3 py-2">
+              <i class="bi bi-github me-1"></i> Repository GitHub ResepKu
+            </a>
+          </div>
+        </div>
+
+        <!-- ==================== METADATA MODUL ==================== -->
+        <div class="table-responsive mb-4">
+          <table class="table table-bordered table-striped mb-0">
+            <tbody>
+              <tr>
+                <th style="width: 25%;" class="table-light">Mata Kuliah</th>
+                <td>Praktikum Aplikasi Mobile (DIF61145) &mdash; 1 SKS, Semester V</td>
+              </tr>
+              <tr>
+                <th class="table-light">Modul Praktikum</th>
+                <td><strong>Modul Praktikum 8: HTTP Request dan Integrasi API pada ResepKu</strong></td>
+              </tr>
+              <tr>
+                <th class="table-light">Dosen Pengampu</th>
+                <td>Arifan Rahman, M.Kom. (arifanrahman@it.unand.ac.id)</td>
+              </tr>
+              <tr>
+                <th class="table-light">Identitas Mahasiswa</th>
+                <td><strong>Adila Bintang</strong> (NIM: <strong>2411533019</strong>)</td>
+              </tr>
+              <tr>
+                <th class="table-light">Sub-CPMK</th>
+                <td>CPMK-45.02 &mdash; Menghubungkan aplikasi Flutter dengan REST API eksternal via package <code>http</code>, memproses asinkronus (<code>Future</code>, <code>async/await</code>, <code>FutureBuilder</code>), deserialisasi JSON ke Dart model, serta menangani state loading, error handling/retry, dan pengiriman form (POST).</td>
+              </tr>
+              <tr>
+                <th class="table-light">Prasyarat Proyek</th>
+                <td>Modul Praktikum 7 &mdash; Proyek ResepKu dengan Grid, List, dan Image Network</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- ==================== BAGIAN 1: PENDAHULUAN & RINGKASAN MATERI ==================== -->
+        <h3 class="section-title">BAGIAN 1: PENDAHULUAN &amp; RINGKASAN MATERI</h3>
+        <p align="justify">
+          Pada Modul 7 sebelumnya, aplikasi <strong>ResepKu</strong> masih memakai 6 resep statis yang ditulis langsung secara lokal di dalam file <code>dummy_recipes.dart</code>. Di Modul 8 ini, ketergantungan pada data lokal statis dihilangkan seluruhnya. Aplikasi dialihkan untuk mengambil data dinamis langsung dari internet melalui REST API publik <strong>DummyJSON</strong> (<code>https://dummyjson.com/recipes</code>).
+        </p>
+        <p align="justify">
+          Melalui praktikum ini, saya mempelajari bagaimana menangani komunikasi jaringan asinkron pada Flutter: mulai dari membungkus request HTTP ke dalam class service tersendiri (<code>RecipeService</code>), mem-parsing data JSON menjadi objek model Dart yang aman terhadap tipe data null, menampilkan data secara dinamis menggunakan widget <code>FutureBuilder</code>, hingga mengelola skenario nyata seperti indikator loading, koneksi timeout/offline, tombol retry, dan pengiriman resep baru lewat request <code>POST</code>.
+        </p>
+
+        <h5 class="fw-bold text-dark mt-4">1.1 Endpoint API yang Digunakan</h5>
+        <div class="table-responsive my-3">
+          <table class="table table-bordered table-striped align-middle table-check">
+            <thead class="table-dark">
+              <tr>
+                <th style="width: 110px;">Method</th>
+                <th>Endpoint API</th>
+                <th>Fungsi pada Aplikasi</th>
+                <th style="width: 140px;">Sifat Data</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="badge bg-success">GET</span></td>
+                <td><code>/recipes?limit=50</code></td>
+                <td>Mengambil 50 data resep dari server DummyJSON untuk ditampilkan di Home</td>
+                <td>Data Asli Server</td>
+              </tr>
+              <tr>
+                <td><span class="badge bg-primary">POST</span></td>
+                <td><code>/recipes/add</code></td>
+                <td>Mengirim resep baru yang diinputkan pengguna melalui form</td>
+                <td>Simulasi (Mock)</td>
+              </tr>
+              <tr>
+                <td><span class="badge bg-warning text-dark">PUT</span></td>
+                <td><code>/recipes/{id}</code></td>
+                <td>Memperbarui data resep yang sudah ada (Latihan 2)</td>
+                <td>Simulasi (Mock)</td>
+              </tr>
+              <tr>
+                <td><span class="badge bg-danger">DELETE</span></td>
+                <td><code>/recipes/{id}</code></td>
+                <td>Menghapus data resep berdasarkan ID (Latihan 2)</td>
+                <td>Simulasi (Mock)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="note-box">
+          <h6 class="fw-bold mb-1 text-dark"><i class="bi bi-info-circle-fill text-warning me-2"></i>Catatan Karakteristik Endpoint DummyJSON:</h6>
+          <p class="small text-muted mb-0" align="justify">
+            Server <code>dummyjson.com</code> beroperasi sebagai REST API publik tiruan (<em>mock API</em>). Pada request <code>POST</code>, <code>PUT</code>, dan <code>DELETE</code>, server akan merespons sukses (status <code>200/201 OK</code>) dan mengembalikan objek dengan ID baru (misal ID 51). Namun server tidak menyimpan data tersebut ke database permanen agar tidak merusak data master yang digunakan oleh mahasiswa lain.
+          </p>
+        </div>
+
+        <!-- ==================== BAGIAN 2: ANALISIS API & MODEL FROMJSON ==================== -->
+        <h3 class="section-title">BAGIAN 2: ANALISIS RESPONS API DAN MODEL DATA (LANGKAH A.1)</h3>
+        <p align="justify">
+          Sebelum membuat kode, dilakukan pengecekan struktur respons JSON mentah dari endpoint <code>https://dummyjson.com/recipes?limit=2</code> menggunakan browser dan Postman/curl. Struktur luar berupa sebuah objek JSON yang membungkus array <code>recipes</code> dan metadata penomoran halaman (<code>total</code>, <code>skip</code>, dan <code>limit</code>).
+        </p>
+
+        <h5 class="fw-bold text-dark mt-3">2.1 Hasil Analisis Langkah A.1</h5>
+        <div class="table-responsive my-3">
+          <table class="table table-bordered table-striped align-middle">
+            <thead class="table-dark">
+              <tr>
+                <th style="width: 45%;">Pertanyaan Modul (Langkah A.1)</th>
+                <th>Hasil Pengamatan / Jawaban</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="fw-semibold">Nilai <code>total</code></td>
+                <td><code>50</code> (jumlah total seluruh resep yang tersedia di server DummyJSON)</td>
+              </tr>
+              <tr>
+                <td class="fw-semibold">Key yang berisi daftar resep</td>
+                <td><code>recipes</code> (bertipe <code>List&lt;dynamic&gt;</code> / array of objects)</td>
+              </tr>
+              <tr>
+                <td class="fw-semibold">Tipe nilai <code>rating</code> resep pertama</td>
+                <td><code>double</code> / <code>num</code> (contoh nilai: <code>4.6</code> atau <code>4.9</code>)</td>
+              </tr>
+              <tr>
+                <td class="fw-semibold">Tiga key resep yang belum ada di model Recipe Modul 7</td>
+                <td>
+                  1. <code>instructions</code> (daftar langkah memasak)<br>
+                  2. <code>tags</code> (label kategori resep)<br>
+                  3. <code>userId</code> / <code>reviewCount</code> / <code>mealType</code>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h5 class="fw-bold text-dark mt-4">2.2 Implementasi Model <code>Recipe.fromJson</code></h5>
+        <pre><code>class Recipe {
+  final int id;
+  final String name;
+  final String cuisine;
+  final String difficulty;
+  final int prepTimeMinutes;
+  final int cookTimeMinutes;
+  final int servings;
+  final int caloriesPerServing;
+  final double rating;
+  final String image;
+  final List&lt;String&gt; ingredients;
+  final List&lt;String&gt; instructions; // Field baru di Modul 8
+
+  const Recipe({
+    required this.id,
+    required this.name,
+    required this.cuisine,
+    required this.difficulty,
+    required this.prepTimeMinutes,
+    required this.cookTimeMinutes,
+    required this.servings,
+    required this.caloriesPerServing,
+    required this.rating,
+    required this.image,
+    required this.ingredients,
+    this.instructions = const [],
+  });
+
+  int get totalTimeMinutes =&gt; prepTimeMinutes + cookTimeMinutes;
+
+  factory Recipe.fromJson(Map&lt;String, dynamic&gt; json) {
+    return Recipe(
+      id: json['id'] as int,
+      name: json['name'] as String,
+      cuisine: json['cuisine'] as String? ?? '-',
+      difficulty: json['difficulty'] as String? ?? '-',
+      prepTimeMinutes: json['prepTimeMinutes'] as int? ?? 0,
+      cookTimeMinutes: json['cookTimeMinutes'] as int? ?? 0,
+      servings: json['servings'] as int? ?? 1,
+      caloriesPerServing: json['caloriesPerServing'] as int? ?? 0,
+      // Mengonversi num ke double agar tidak crash saat nilai rating berupa integer (misal 5)
+      rating: (json['rating'] as num? ?? 0).toDouble(),
+      image: json['image'] as String? ?? '',
+      ingredients: List&lt;String&gt;.from(json['ingredients'] as List? ?? const []),
+      instructions: List&lt;String&gt;.from(json['instructions'] as List? ?? const []),
+    );
+  }
+}</code></pre>
+
+        <!-- ==================== BAGIAN 3: RECIPESERVICE ==================== -->
+        <h3 class="section-title">BAGIAN 3: IMPLEMENTASI SERVICE JARINGAN (RECIPESERVICE)</h3>
+        <p align="justify">
+          Seluruh logika request HTTP dipisahkan ke dalam class <code>RecipeService</code> di dalam file <code>lib/services/recipe_service.dart</code>. Widget antarmuka seperti <code>HomePage</code> dan <code>AddRecipePage</code> tidak boleh memanggil <code>http.get</code> atau <code>http.post</code> secara langsung, melainkan cukup memanggil method dari service ini.
+        </p>
+
+        <pre><code>import 'dart:convert';
+import 'package:http/http.dart' as http;
+import '../models/recipe.dart';
+
+class RecipeServiceException implements Exception {
+  final String message;
+  RecipeServiceException(this.message);
+  @override
+  String toString() =&gt; message;
+}
+
+class RecipeService {
+  RecipeService({http.Client? client}) : _client = client ?? http.Client();
+  final http.Client _client;
+  static const _baseUrl = 'https://dummyjson.com';
+  static const _timeout = Duration(seconds: 10);
+
+  Future&lt;List&lt;Recipe&gt;&gt; fetchRecipes({int limit = 50}) async {
+    final uri = Uri.parse('$_baseUrl/recipes?limit=$limit');
+    final response = await _client.get(uri).timeout(_timeout);
+    _checkStatus(response);
+    final body = jsonDecode(response.body) as Map&lt;String, dynamic&gt;;
+    final list = body['recipes'] as List&lt;dynamic&gt;;
+    return list.map((item) =&gt; Recipe.fromJson(item as Map&lt;String, dynamic&gt;)).toList();
+  }
+
+  Future&lt;Recipe&gt; addRecipe({
+    required String name,
+    required String cuisine,
+    required int cookTimeMinutes,
+  }) async {
+    final response = await _client.post(
+      Uri.parse('$_baseUrl/recipes/add'),
+      headers: {'Content-Type': 'application/json'},
+      body: jsonEncode({
+        'name': name,
+        'cuisine': cuisine,
+        'cookTimeMinutes': cookTimeMinutes,
+      }),
+    ).timeout(_timeout);
+    _checkStatus(response);
+    return Recipe.fromJson(jsonDecode(response.body) as Map&lt;String, dynamic&gt;);
+  }
+
+  void _checkStatus(http.Response response) {
+    if (response.statusCode &lt; 200 || response.statusCode &gt;= 300) {
+      throw RecipeServiceException('Server merespons dengan status ${response.statusCode}');
+    }
+  }
+
+  void close() =&gt; _client.close();
+}</code></pre>
+
+        <!-- ==================== BAGIAN 4: DOKUMENTASI CHECKPOINT ==================== -->
+        <h3 class="section-title">BAGIAN 4: DOKUMENTASI PENGUJIAN CHECKPOINT</h3>
+        <p align="justify">
+          Berikut adalah bukti pengujian dari 3 checkpoint utama Modul 8 pada aplikasi ResepKu yang telah dilengkapi footer identitas mahasiswa (<code>2411533019 &bull; Adila Bintang</code>):
+        </p>
+
+        <!-- CHECKPOINT 1 -->
+        <div class="card p-4 mb-4 border shadow-sm">
+          <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+            <h5 class="fw-bold text-dark m-0"><i class="bi bi-cloud-arrow-down-fill text-primary me-2"></i>Checkpoint 1 &ndash; Data dari Server (Loading &amp; 50 Resep API)</h5>
+            <span class="badge bg-primary px-3 py-1">Checkpoint 1</span>
+          </div>
+          <p align="justify" class="small text-muted mb-3">
+            <strong>Kriteria:</strong> Indikator loading (<code>CircularProgressIndicator</code>) tampil saat request sedang berjalan, lalu 50 resep dari server DummyJSON tampil di halaman Home menggantikan 6 resep dummy lama.
+          </p>
+
+          <div class="row g-4 my-2">
+            <div class="col-md-6">
+              <div class="text-center">
+                <img src="images/modul8_checkpoint1_loading.jpg" alt="Checkpoint 1 - Indikator Loading"
+                  class="laporan-img">
+                <p class="text-secondary small mt-2"><strong>Gambar 4.1:</strong> Indikator loading (pull-to-refresh / progress indicator) saat aplikasi melakukan request asinkron memuat data resep dari server DummyJSON lengkap dengan footer identitas mahasiswa.</p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="text-center">
+                <img src="images/modul8_checkpoint1_home_server.jpg" alt="Checkpoint 1 - 50 Resep Server"
+                  class="laporan-img">
+                <p class="text-secondary small mt-2"><strong>Gambar 4.2:</strong> Tampilan 50 resep hasil fetch API DummyJSON (resep seperti <em>Tomato Basil Bruschetta</em>, <em>Beef and Broccoli Stir-Fry</em>, dsb.) lengkap dengan footer identitas <code>2411533019 &bull; Adila Bintang</code>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CHECKPOINT 2 -->
+        <div class="card p-4 mb-4 border shadow-sm">
+          <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+            <h5 class="fw-bold text-dark m-0"><i class="bi bi-wifi-off text-danger me-2"></i>Checkpoint 2 &ndash; Error State dan Tombol Coba Lagi</h5>
+            <span class="badge bg-danger px-3 py-1">Checkpoint 2</span>
+          </div>
+          <p align="justify" class="small text-muted mb-3">
+            <strong>Kriteria:</strong> Saat koneksi internet terputus atau timeout 10 detik tercapai, aplikasi tidak crash melainkan menampilkan widget <code>ErrorView</code> dengan tombol retry interaktif.
+          </p>
+
+          <div class="row g-4 my-2 justify-content-center">
+            <div class="col-md-7 col-lg-5">
+              <div class="text-center">
+                <img src="images/modul8_checkpoint2_error_view.jpg" alt="Checkpoint 2 - ErrorView Timeout"
+                  class="laporan-img">
+                <p class="text-secondary small mt-2"><strong>Gambar 4.3:</strong> Tampilan penanganan error: muncul ikon sinyal silang, pesan spesifik <code>Gagal memuat resep. TimeoutException after 0:00:10: Future not completed</code>, dan tombol <strong>Coba lagi</strong>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CHECKPOINT 3 -->
+        <div class="card p-4 mb-4 border shadow-sm">
+          <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+            <h5 class="fw-bold text-dark m-0"><i class="bi bi-send-check-fill text-success me-2"></i>Checkpoint 3 &ndash; Mengirim Resep Baru (POST Request &amp; Validasi Form)</h5>
+            <span class="badge bg-success px-3 py-1">Checkpoint 3</span>
+          </div>
+          <p align="justify" class="small text-muted mb-3">
+            <strong>Kriteria:</strong> Formulir tambah resep memvalidasi input wajib dan angka, serta menampilkan SnackBar konfirmasi yang menyertakan ID resep dari server (ID 51) saat submit berhasil.
+          </p>
+
+          <div class="row g-4 my-2">
+            <div class="col-md-6">
+              <div class="text-center">
+                <img src="images/modul8_checkpoint3_form_validasi.png" alt="Checkpoint 3 - Validasi Form"
+                  class="laporan-img">
+                <p class="text-secondary small mt-2"><strong>Gambar 4.4:</strong> Validasi form: jika nama diisi ("pempek") namun kolom Cuisine dan Waktu Memasak dikosongkan, form memunculkan pesan error merah <em>"Wajib diisi"</em> dan <em>"Isi dengan angka lebih dari 0"</em>.</p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="text-center">
+                <img src="images/modul8_checkpoint3_post_snackbar.jpg" alt="Checkpoint 3 - SnackBar ID Server"
+                  class="laporan-img">
+                <p class="text-secondary small mt-2"><strong>Gambar 4.5:</strong> Hasil submit POST ke <code>/recipes/add</code>: data diterima server DummyJSON dan memunculkan notifikasi SnackBar <em>'"rendang" diterima server dengan id 51'</em>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== BAGIAN 5: TABEL SKENARIO ==================== -->
+        <h3 class="section-title">BAGIAN 5: PENGUJIAN SKENARIO OPERASIONAL (LANGKAH D.1)</h3>
+        <p align="justify">
+          Seluruh alur interaksi aplikasi diuji berdasarkan 7 skenario pada Langkah D.1 panduan praktikum:
+        </p>
+
+        <div class="table-responsive my-3">
+          <table class="table table-bordered table-striped align-middle table-check">
+            <thead class="table-dark">
+              <tr>
+                <th style="width: 50px;" class="text-center">No</th>
+                <th style="width: 35%;">Skenario Pengujian</th>
+                <th>Hasil yang Diharapkan</th>
+                <th style="width: 100px;" class="text-center">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="text-center fw-bold">1</td>
+                <td>Buka aplikasi ResepKu pertama kali</td>
+                <td>Indikator loading berputar sejenak, lalu 50 resep dari server muncul lengkap di Home</td>
+                <td class="text-center text-success fw-bold fs-5">✓ Berhasil</td>
+              </tr>
+              <tr>
+                <td class="text-center fw-bold">2</td>
+                <td>Tandai 2 resep sebagai favorit, lalu tarik layar ke bawah (<em>pull-to-refresh</em>)</td>
+                <td>Data resep dimuat ulang dari server, tetapi ikon hati kedua resep tetap merah dan badge counter tetap bernilai 2</td>
+                <td class="text-center text-success fw-bold fs-5">✓ Berhasil</td>
+              </tr>
+              <tr>
+                <td class="text-center fw-bold">3</td>
+                <td>Tekan tombol toggle Grid di AppBar, lalu tekan lagi untuk kembali ke tampilan List</td>
+                <td>Tata letak langsung berganti instan tanpa memunculkan loading baru atau request ulang ke server</td>
+                <td class="text-center text-success fw-bold fs-5">✓ Berhasil</td>
+              </tr>
+              <tr>
+                <td class="text-center fw-bold">4</td>
+                <td>Buka halaman detail salah satu resep hasil fetch API</td>
+                <td>Foto resep, jumlah porsi, daftar bahan, dan langkah memasak (instructions) tampil lengkap</td>
+                <td class="text-center text-success fw-bold fs-5">✓ Berhasil</td>
+              </tr>
+              <tr>
+                <td class="text-center fw-bold">5</td>
+                <td>Aktifkan mode pesawat / putus koneksi internet, lalu lakukan hot restart</td>
+                <td>Aplikasi menampilkan tampilan <code>ErrorView</code> dengan pesan timeout/koneksi terputus dan tombol "Coba lagi"</td>
+                <td class="text-center text-success fw-bold fs-5">✓ Berhasil</td>
+              </tr>
+              <tr>
+                <td class="text-center fw-bold">6</td>
+                <td>Nyalakan kembali koneksi internet, lalu tekan tombol "Coba lagi"</td>
+                <td>Aplikasi melakukan request ulang dan berhasil memuat kembali 50 resep secara normal</td>
+                <td class="text-center text-success fw-bold fs-5">✓ Berhasil</td>
+              </tr>
+              <tr>
+                <td class="text-center fw-bold">7</td>
+                <td>Kirim resep baru melalui tombol floating action button <code>+</code></td>
+                <td>Formulir tertutup dan muncul notifikasi SnackBar memuat ID baru dari server (ID 51)</td>
+                <td class="text-center text-success fw-bold fs-5">✓ Berhasil</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- ==================== BAGIAN 6: JAWABAN PERTANYAAN ANALISIS ==================== -->
+        <h3 class="section-title">BAGIAN 6: JAWABAN PERTANYAAN ANALISIS MODUL</h3>
+
+        <div class="card p-4 mb-3 bg-light border-0">
+          <h6 class="fw-bold text-dark"><i class="bi bi-question-circle-fill text-primary me-2"></i>1. Pada skenario 2, setiap refresh membuat objek Recipe yang baru dari JSON. Mengapa status favorit tetap benar? Hubungkan dengan cara FavoriteProvider membandingkan resep (Modul 6).</h6>
+          <p class="mb-0 text-secondary" align="justify">
+            <strong>Jawaban:</strong><br>
+            Walaupun setiap <em>pull-to-refresh</em> membuat objek <code>Recipe</code> baru di memori, status favorit tidak hilang karena logika pengecekan di <code>FavoriteProvider</code> (yang dibuat di Modul 6) menggunakan perbandingan ID unik resep: <code>_items.any((r) =&gt; r.id == recipe.id)</code>, bukan membandingkan referensi alamat objek di memori (<em>reference equality</em>). Karena setiap resep dari server DummyJSON memiliki nilai <code>id</code> yang tetap dan unik, resep yang sama akan selalu dikenali sebagai favorit terlepas dari berapa kali data di-refresh.
+          </p>
+        </div>
+
+        <div class="card p-4 mb-3 bg-light border-0">
+          <h6 class="fw-bold text-dark"><i class="bi bi-question-circle-fill text-primary me-2"></i>2. Pada skenario 3, mengapa menekan tombol grid tidak memunculkan indikator loading? Apa yang akan terjadi jika future ditulis langsung di dalam build()?</h6>
+          <p class="mb-0 text-secondary" align="justify">
+            <strong>Jawaban:</strong><br>
+            Indikator loading tidak muncul karena variabel <code>_recipesFuture</code> hanya diinisialisasi satu kali saat halaman pertama kali dibuat, yaitu di dalam method <code>initState()</code>. Ketika pengguna menekan tombol grid, pemanggilan <code>setState(() =&gt; _isGrid = !_isGrid)</code> hanya mengubah state layout dan memicu <code>build()</code> untuk memilih antara fungsi tampilan grid atau list menggunakan data <code>Future</code> yang sudah selesai di-fetch sebelumnya. Sebaliknya, jika pemanggilan <code>fetchRecipes()</code> ditulis langsung di dalam method <code>build()</code>, setiap kali widget di-rebuild (misalnya saat klik favorit, ganti tampilan, atau rotasi layar), aplikasi akan membuat <code>Future</code> baru, memicu request HTTP ulang ke server, dan menampilkan indikator loading berulang-ulang yang membuat aplikasi lambat dan boros kuota.
+          </p>
+        </div>
+
+        <div class="card p-4 mb-3 bg-light border-0">
+          <h6 class="fw-bold text-dark"><i class="bi bi-question-circle-fill text-primary me-2"></i>3. HomePage tidak memanggil http.get secara langsung, melainkan melalui RecipeService. Sebutkan dua keuntungan cara ini.</h6>
+          <p class="mb-0 text-secondary" align="justify">
+            <strong>Jawaban:</strong><br>
+            <strong>1) Pemisahan Tanggung Jawab yang Jelas (Separation of Concerns):</strong> File tampilan antarmuka (<code>HomePage</code>) hanya fokus mengurus bagaimana widget ditampilkan ke pengguna. Detail teknis seperti URL endpoint, durasi timeout, parsing JSON, dan pengecekan status kode HTTP terisolasi rapi di dalam <code>RecipeService</code>.<br>
+            <strong>2) Kemudahan Perawatan dan Pengujian (Maintainability &amp; Testability):</strong> Jika di masa depan URL server atau struktur request berubah, perbaikan hanya perlu dilakukan di satu file (<code>recipe_service.dart</code>) tanpa harus mengutak-atik kode UI. Selain itu, service ini menerima parameter <code>http.Client</code> opsional, sehingga mudah diuji menggunakan <code>MockClient</code> pada unit test tanpa membutuhkan koneksi internet sungguhan.
+          </p>
+        </div>
+
+        <div class="card p-4 mb-3 bg-light border-0">
+          <h6 class="fw-bold text-dark"><i class="bi bi-question-circle-fill text-primary me-2"></i>4. Setelah POST berhasil, server memberi id baru, tetapi resep tidak muncul saat daftar dimuat ulang. Jelaskan penyebabnya, dan bagaimana aplikasi dengan server sungguhan biasanya menampilkan data yang baru ditambahkan.</h6>
+          <p class="mb-0 text-secondary" align="justify">
+            <strong>Jawaban:</strong><br>
+            Penyebabnya adalah <code>dummyjson.com</code> merupakan server tiruan (mock) publik yang bersifat <em>stateless</em>. Endpoint <code>POST /recipes/add</code> sengaja dirancang hanya menyimulasikan penerimaan data dengan merespons status 200/201 dan memberi ID dummy 51, tanpa benar-benar menulis record tersebut ke basis data permanen server. Pada aplikasi produksi dengan backend sungguhan (misalnya menggunakan database PostgreSQL atau MySQL), data baru akan disimpan ke tabel database. Ketika klien melakukan <em>pull-to-refresh</em> atau memanggil kembali <code>GET /recipes</code>, server sungguhan akan menyertakan resep baru tersebut. Selain itu, aplikasi mobile sungguhan juga sering menerapkan teknik <em>optimistic update</em>, yaitu langsung menyisipkan objek resep baru ke dalam state lokal di memori agar pengguna langsung melihat resepnya tanpa harus menunggu fetch ulang dari server.
+          </p>
+        </div>
+
+        <div class="card p-4 mb-3 bg-light border-0">
+          <h6 class="fw-bold text-dark"><i class="bi bi-question-circle-fill text-primary me-2"></i>5. Di AddRecipePage terdapat if (!mounted) return; setelah await. Jelaskan skenario yang dicegah oleh baris tersebut.</h6>
+          <p class="mb-0 text-secondary" align="justify">
+            <strong>Jawaban:</strong><br>
+            Baris <code>if (!mounted) return;</code> mencegah terjadinya error fatal saat widget sudah ditutup sebelum proses asinkron selesai. Skenarionya: ketika pengguna menekan tombol "Simpan Resep", request jaringan berjalan di latar belakang (<code>await service.addRecipe(...)</code>). Jika pengguna tidak sabar lalu menekan tombol Back sebelum request selesai, halaman <code>AddRecipePage</code> akan di-destroy dan dilepas dari widget tree (menjadi unmounted). Tanpa pengecekan <code>mounted</code>, baris berikutnya seperti <code>Navigator.pop(context)</code> atau <code>ScaffoldMessenger.of(context)</code> akan mencoba memakai <code>context</code> yang sudah mati, sehingga Flutter melempar error: <em>"Looking up a deactivated widget's ancestor is unsafe"</em>. Pemeriksaan ini memastikan operasi UI hanya dijalankan jika halaman tersebut masih aktif di layar.
+          </p>
+        </div>
+
+        <!-- ==================== BAGIAN 7: LATIHAN ==================== -->
+        <h3 class="section-title">BAGIAN 7: IMPLEMENTASI LATIHAN PRAKTIKUM (LATIHAN 1, 2, &amp; 3)</h3>
+
+        <!-- LATIHAN 1 -->
+        <div class="card p-4 mb-4 border shadow-sm">
+          <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+            <h5 class="fw-bold text-dark m-0"><i class="bi bi-search text-primary me-2"></i>Latihan 1 &ndash; Fitur Pencarian Resep (SearchPage)</h5>
+            <span class="badge bg-primary px-3 py-1">Latihan 1</span>
+          </div>
+          <p align="justify" class="small text-muted">
+            Menambahkan method pencarian pada <code>RecipeService</code> dan membuat halaman <code>SearchPage</code> yang diakses lewat ikon pencarian di AppBar Home. Pengguna mengetik nama resep lalu menekan submit untuk mencari data secara dinamis dari API.
+          </p>
+
+          <h6 class="fw-bold mt-3">1. Method <code>searchRecipes</code> pada <code>lib/services/recipe_service.dart</code>:</h6>
+          <pre><code>/// GET /recipes/search?q=query — mencari resep berdasarkan kata kunci
+Future&lt;List&lt;Recipe&gt;&gt; searchRecipes(String query) async {
+  final uri = Uri.parse('$_baseUrl/recipes/search').replace(
+    queryParameters: {'q': query},
+  );
+  final response = await _client.get(uri).timeout(_timeout);
+  _checkStatus(response);
+
+  final body = jsonDecode(response.body) as Map&lt;String, dynamic&gt;;
+  final list = body['recipes'] as List&lt;dynamic&gt;;
+  return list
+      .map((item) =&gt; Recipe.fromJson(item as Map&lt;String, dynamic&gt;))
+      .toList();
+}</code></pre>
+
+          <h6 class="fw-bold mt-3">2. Widget Antarmuka <code>lib/pages/search_page.dart</code>:</h6>
+          <pre><code>import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../models/recipe.dart';
+import '../services/recipe_service.dart';
+import '../widgets/error_view.dart';
+import '../widgets/recipe_tile.dart';
+
+class SearchPage extends StatefulWidget {
+  const SearchPage({super.key});
+
+  @override
+  State&lt;SearchPage&gt; createState() =&gt; _SearchPageState();
+}
+
+class _SearchPageState extends State&lt;SearchPage&gt; {
+  final _searchController = TextEditingController();
+  Future&lt;List&lt;Recipe&gt;&gt;? _searchFuture;
+
+  void _search(String query) {
+    if (query.trim().isEmpty) return;
+    setState(() {
+      _searchFuture = context.read&lt;RecipeService&gt;().searchRecipes(query.trim());
+    });
+  }
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: TextField(
+          controller: _searchController,
+          autofocus: true,
+          decoration: const InputDecoration(
+            hintText: 'Cari resep (misal: pasta, pizza)...',
+            border: InputBorder.none,
+          ),
+          textInputAction: TextInputAction.search,
+          onSubmitted: _search,
+        ),
+      ),
+      body: _searchFuture == null
+          ? const Center(child: Text('Ketik kata kunci dan tekan Enter untuk mencari.'))
+          : FutureBuilder&lt;List&lt;Recipe&gt;&gt;(
+              future: _searchFuture,
+              builder: (context, snapshot) {
+                if (snapshot.connectionState == ConnectionState.waiting) {
+                  return const Center(child: CircularProgressIndicator());
+                }
+                if (snapshot.hasError) {
+                  return ErrorView(
+                    message: 'Gagal mencari resep:\n${snapshot.error}',
+                    onRetry: () =&gt; _search(_searchController.text),
+                  );
+                }
+                final results = snapshot.data ?? [];
+                if (results.isEmpty) {
+                  return const Center(child: Text('Resep tidak ditemukan.'));
+                }
+                return ListView.builder(
+                  itemCount: results.length,
+                  itemBuilder: (context, index) =&gt; RecipeTile(recipe: results[index]),
+                );
+              },
+            ),
+    );
+  }
+}</code></pre>
+        </div>
+
+        <!-- LATIHAN 2 -->
+        <div class="card p-4 mb-4 border shadow-sm">
+          <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+            <h5 class="fw-bold text-dark m-0"><i class="bi bi-pencil-square text-warning me-2"></i>Latihan 2 &ndash; Mengubah dan Menghapus Resep (PUT &amp; DELETE)</h5>
+            <span class="badge bg-warning text-dark px-3 py-1">Latihan 2</span>
+          </div>
+          <p align="justify" class="small text-muted">
+            Menambahkan method <code>updateRecipe</code> (PUT) dan <code>deleteRecipe</code> (DELETE) pada service, lalu memasang menu aksi pada halaman detail resep melalui dialog konfirmasi dan SnackBar.
+          </p>
+
+          <h6 class="fw-bold mt-3">1. Method PUT dan DELETE pada <code>RecipeService</code>:</h6>
+          <pre><code>/// PUT /recipes/{id} — simulasi update data resep
+Future&lt;Recipe&gt; updateRecipe(int id, {required String name}) async {
+  final response = await _client.put(
+    Uri.parse('$_baseUrl/recipes/$id'),
+    headers: {'Content-Type': 'application/json'},
+    body: jsonEncode({'name': name}),
+  ).timeout(_timeout);
+  _checkStatus(response);
+  return Recipe.fromJson(jsonDecode(response.body) as Map&lt;String, dynamic&gt;);
+}
+
+/// DELETE /recipes/{id} — simulasi hapus data resep
+Future&lt;bool&gt; deleteRecipe(int id) async {
+  final response = await _client.delete(
+    Uri.parse('$_baseUrl/recipes/$id'),
+  ).timeout(_timeout);
+  _checkStatus(response);
+  final body = jsonDecode(response.body) as Map&lt;String, dynamic&gt;;
+  return body['isDeleted'] as bool? ?? false;
+}</code></pre>
+
+          <h6 class="fw-bold mt-3">2. Handler Edit &amp; Hapus pada Detail Page:</h6>
+          <pre><code>Future&lt;void&gt; _editRecipeName(BuildContext context) async {
+  final controller = TextEditingController(text: widget.recipe.name);
+  final newName = await showDialog&lt;String&gt;(
+    context: context,
+    builder: (ctx) =&gt; AlertDialog(
+      title: const Text('Ubah Nama Resep'),
+      content: TextField(controller: controller, decoration: const InputDecoration(labelText: 'Nama baru')),
+      actions: [
+        TextButton(onPressed: () =&gt; Navigator.pop(ctx), child: const Text('Batal')),
+        FilledButton(onPressed: () =&gt; Navigator.pop(ctx, controller.text.trim()), child: const Text('Simpan')),
+      ],
+    ),
+  );
+  if (newName == null || newName.isEmpty || !mounted) return;
+
+  try {
+    final updated = await context.read&lt;RecipeService&gt;().updateRecipe(widget.recipe.id, name: newName);
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('Nama berhasil diubah menjadi "${updated.name}"')),
+    );
+  } catch (e) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Gagal mengubah: $e')));
+  }
+}
+
+Future&lt;void&gt; _confirmDelete(BuildContext context) async {
+  final confirmed = await showDialog&lt;bool&gt;(
+    context: context,
+    builder: (ctx) =&gt; AlertDialog(
+      title: const Text('Hapus Resep?'),
+      content: Text('Yakin ingin menghapus "${widget.recipe.name}"?'),
+      actions: [
+        TextButton(onPressed: () =&gt; Navigator.pop(ctx), child: const Text('Batal')),
+        FilledButton(
+          style: FilledButton.styleFrom(backgroundColor: Colors.red),
+          onPressed: () =&gt; Navigator.pop(ctx, true),
+          child: const Text('Hapus'),
+        ),
+      ],
+    ),
+  );
+  if (confirmed != true || !mounted) return;
+
+  try {
+    final success = await context.read&lt;RecipeService&gt;().deleteRecipe(widget.recipe.id);
+    if (!mounted) return;
+    if (success) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Resep "${widget.recipe.name}" berhasil dihapus.')),
+      );
+      Navigator.pop(context); // Kembali ke halaman utama
+    }
+  } catch (e) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Gagal menghapus: $e')));
+  }
+}</code></pre>
+        </div>
+
+        <!-- LATIHAN 3 -->
+        <div class="card p-4 mb-4 border shadow-sm">
+          <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+            <h5 class="fw-bold text-dark m-0"><i class="bi bi-shield-check text-success me-2"></i>Latihan 3 (Bonus) &ndash; Unit Test Tanpa Internet (MockClient)</h5>
+            <span class="badge bg-success px-3 py-1">Latihan 3 (Bonus)</span>
+          </div>
+          <p align="justify" class="small text-muted">
+            Membuat file pengujian <code>test/recipe_service_test.dart</code> dengan memanfaatkan <code>MockClient</code> dari package <code>http/testing.dart</code>. Hal ini memungkinkan kita menguji skenario sukses 200, error 404, dan konversi rating tanpa bergantung pada koneksi internet.
+          </p>
+
+          <h6 class="fw-bold mt-3">1. Berkas Pengujian <code>test/recipe_service_test.dart</code>:</h6>
+          <pre><code>import 'dart:convert';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:resepku/models/recipe.dart';
+import 'package:resepku/services/recipe_service.dart';
+
+void main() {
+  group('Recipe.fromJson', () {
+    test('membaca rating int sebagai double dan mengisi default field', () {
+      final json = {
+        'id': 1,
+        'name': 'Uji Coba',
+        'rating': 5, // integer 5
+      };
+      final recipe = Recipe.fromJson(json);
+      expect(recipe.rating, 5.0);
+      expect(recipe.cuisine, '-');
+      expect(recipe.difficulty, '-');
+      expect(recipe.instructions, isEmpty);
+    });
+  });
+
+  group('RecipeService', () {
+    test('fetchRecipes mengembalikan daftar resep saat status 200', () async {
+      final client = MockClient((request) async {
+        return http.Response(
+          jsonEncode({
+            'recipes': [
+              {'id': 101, 'name': 'Mock Pasta', 'rating': 4.5}
+            ]
+          }),
+          200,
+        );
+      });
+      final service = RecipeService(client: client);
+      final recipes = await service.fetchRecipes();
+      expect(recipes.length, 1);
+      expect(recipes.first.name, 'Mock Pasta');
+    });
+
+    test('fetchRecipes melempar RecipeServiceException saat status 404', () async {
+      final client = MockClient((request) async {
+        return http.Response('Not Found', 404);
+      });
+      final service = RecipeService(client: client);
+      expect(() =&gt; service.fetchRecipes(), throwsA(isA&lt;RecipeServiceException&gt;()));
+    });
+  });
+}</code></pre>
+
+          <h6 class="fw-bold mt-3">2. Hasil Eksekusi Unit Test:</h6>
+          <pre class="bg-dark text-success"><code>$ flutter test test/recipe_service_test.dart
+00:01 +3: All tests passed!</code></pre>
+        </div>
+
+        <!-- ==================== BAGIAN 8: UNSUR HUMANISME & REFLEKSI PRAKTIKAN ==================== -->
+        <h3 class="section-title">BAGIAN 8: REFLEKSI PRAKTIKAN &amp; KENDALA PENGERJAAN</h3>
+        <p align="justify">
+          Sebagai catatan evaluasi pribadi selama mengerjakan Modul 8 ini, terdapat beberapa pengalaman belajar langsung, kendala teknis saat debugging, dan pemahaman baru yang saya peroleh:
+        </p>
+
+        <div class="student-reflection-box">
+          <h6 class="fw-bold text-primary mb-2"><i class="bi bi-person-workspace me-2"></i>1. Masalah Casting Tipe Data Rating (int vs double di Dart)</h6>
+          <p class="small text-secondary mb-0" align="justify">
+            Saat pertama kali mencoba mengambil data dari API DummyJSON, aplikasi sempat crash dengan pesan <em>"type 'int' is not a subtype of type 'double'"</em>. Setelah saya periksa data responsnya, ternyata untuk resep yang nilainya bulat (seperti rating 5), JSON mengembalikannya sebagai angka integer biasa (bukan <code>5.0</code>). Dart sangat ketat soal tipe data, sehingga <code>json['rating'] as double</code> langsung memicu exception. Solusi yang saya terapkan adalah meng-cast nilainya ke <code>num</code> terlebih dahulu sebelum diubah menjadi double: <code>(json['rating'] as num? ?? 0).toDouble()</code>. Ini menjadi pelajaran berharga bahwa data dari internet tidak boleh dipercaya begitu saja tanpa validasi tipe yang aman.
+          </p>
+        </div>
+
+        <div class="student-reflection-box">
+          <h6 class="fw-bold text-primary mb-2"><i class="bi bi-shield-exclamation me-2"></i>2. Mengetes Error State dan Timeout di Emulator</h6>
+          <p class="small text-secondary mb-0" align="justify">
+            Untuk menguji Checkpoint 2 (ErrorView), awalnya saya mencoba mematikan Wi-Fi laptop. Namun emulator Android kadang masih menyimpan cache DNS atau lama sekali menunggu sambungan mati. Dengan menambahkan parameter <code>.timeout(const Duration(seconds: 10))</code> pada request HTTP di <code>RecipeService</code>, pengujian menjadi jauh lebih terkendali. Saya bisa dengan mudah mensimulasikan kegagalan jaringan secara konsisten tanpa harus mematikan koneksi internet laptop sepenuhnya saat sedang mengerjakan modul.
+          </p>
+        </div>
+
+        <div class="student-reflection-box">
+          <h6 class="fw-bold text-primary mb-2"><i class="bi bi-arrow-repeat me-2"></i>3. Rasa Penasaran Terhadap Data POST yang "Hilang"</h6>
+          <p class="small text-secondary mb-0" align="justify">
+            Pada Checkpoint 3, setelah saya berhasil menginput resep "rendang" dan muncul SnackBar ID 51, saya langsung melakukan <em>pull-to-refresh</em> di Home dengan harapan resep baru tersebut muncul di urutan paling atas. Ternyata resep tersebut tidak ada. Sempat terpikir apakah kode POST saya yang salah, tetapi setelah membaca dokumentasi DummyJSON secara teliti, saya baru paham bahwa server publik gratisan ini berstatus <em>mock/stateless</em> untuk mencegah data server menjadi kotor oleh ribuan request dari mahasiswa di seluruh dunia. Pengalaman ini mengajarkan pentingnya membedakan antara respon mock server dan real production database.
+          </p>
+        </div>
+
+        <div class="student-reflection-box">
+          <h6 class="fw-bold text-primary mb-2"><i class="bi bi-check-all me-2"></i>4. Efektivitas Unit Test Tanpa Internet</h6>
+          <p class="small text-secondary mb-0" align="justify">
+            Mengerjakan latihan bonus <code>MockClient</code> memberi sudut pandang baru. Selama ini saya mengira menguji fitur online harus selalu terhubung ke server asli. Dengan membuat tiruan response HTTP melalui <code>MockClient</code>, pengujian unit dapat berjalan hanya dalam hitungan 1 detik (<code>00:01 +3: All tests passed!</code>) bahkan saat offline, serta memastikan kode deserialisasi model tetap tangguh saat server merespons kode error seperti 404.
+          </p>
+        </div>
+
+        <!-- ==================== BAGIAN 9: KESIMPULAN ==================== -->
+        <h3 class="section-title">BAGIAN 9: KESIMPULAN</h3>
+        <ol align="justify">
+          <li class="mb-2">
+            <strong>Integrasi REST API Dinamis:</strong> Penggantian data statis lokal dengan data daring dari server publik DummyJSON membuat aplikasi ResepKu menjadi jauh lebih realistis, mampu memuat hingga 50 resep lengkap dengan foto dan detail instruksi memasak.
+          </li>
+          <li class="mb-2">
+            <strong>Pemisahan Service Jaringan:</strong> Menempatkan seluruh pemanggilan HTTP di dalam <code>RecipeService</code> dan membagikannya via <code>Provider</code> menjaga kode UI tetap bersih, modular, dan mempermudah pengujian terisolasi dengan <code>MockClient</code>.
+          </li>
+          <li class="mb-2">
+            <strong>Reaktivitas Asinkron yang Tangguh:</strong> Widget <code>FutureBuilder</code> dan penanganan error timeout 10 detik menjamin aplikasi tidak mengalami freezing atau crash saat koneksi bermasalah, serta memberikan kendali langsung kepada pengguna melalui tombol coba lagi (retry).
+          </li>
+          <li class="mb-2">
+            <strong>Validasi Input dan Keamanan Context:</strong> Pemeriksaan <code>if (!mounted) return;</code> setelah operasi asinkron dan validasi form pada input resep baru menjadi praktik esensial untuk mencegah memory leak atau error context pada aplikasi mobile Flutter.
+          </li>
+        </ol>
+
+      </div>
+
+      <!-- TOMBOL NAVIGASI -->
+      <div class="d-flex justify-content-center gap-3 mt-4 flex-wrap">
+        <a href="laporan.html" class="btn btn-secondary rounded-3 px-4 py-2">
+          <i class="bi bi-arrow-left me-2"></i> Kembali ke Daftar Laporan
+        </a>
+        <a href="laporan_appsmobile7.html" class="btn btn-outline-dark rounded-3 px-4 py-2">
+          <i class="bi bi-layers me-2"></i> Buka Laporan Modul 7
+        </a>
+        <a href="https://github.com/lalaayyey/2411533019_Kelasb_AppMob_ResepKu" target="_blank"
+          class="btn btn-dark rounded-3 px-4 py-2">
+          <i class="bi bi-github me-2"></i> Lihat Repository GitHub ResepKu
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-dark text-white text-center py-4">
+    <div class="container">
+      <p class="mb-0">&copy; 2026 MyPortfolio &bull; Adila Bintang (2411533019). All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- BOOTSTRAP JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

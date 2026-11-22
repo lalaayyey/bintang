@@ -1411,6 +1411,9 @@ Route::resource('users', UserController::class);
                 <button class="nav-link" id="tab-btn-m7" onclick="openMobileLaporan('m7')">Praktikum 7</button>
               </li>
               <li class="nav-item">
+                <button class="nav-link" id="tab-btn-m8" onclick="openMobileLaporan('m8')">Praktikum 8</button>
+              </li>
+              <li class="nav-item">
                 <button class="nav-link btn-outline-secondary border" id="tab-btn-m-all"
                   onclick="openMobileLaporan('all')">Semua</button>
               </li>
@@ -2261,6 +2264,111 @@ Route::resource('users', UserController::class);
 
         </div>
 
+        <!-- CONTENT PRAKTIKUM 8 (MOBILE) -->
+        <div id="content-m8" class="laporan-pane d-none">
+
+          <span class="badge bg-dark mb-3 fs-6 px-3 py-2" style="width:fit-content; background-color: #fd7e14 !important; color: #fff !important;">Flutter / REST API</span>
+          <h2 class="fw-bold mb-3">Praktikum 8 - HTTP Request dan Integrasi API pada ResepKu</h2>
+
+          <h5 class="fw-bold mt-4">1. Pendahuluan &amp; Deskripsi Modul</h5>
+          <p align="justify">
+            Praktikum Modul 8 berfokus pada integrasi data daring (online) dengan memanfaatkan arsitektur REST API. Pada modul ini, data resep statis dari <code>dummy_recipes.dart</code> sepenuhnya dihapus dan digantikan oleh 50 data resep nyata dari server publik <code>dummyjson.com/recipes</code>. Pemanggilan jaringan diisolasi ke dalam <code>RecipeService</code> dan antarmuka dikelola secara reaktif menggunakan <code>FutureBuilder</code> dengan penanganan lengkap terhadap siklus <em>loading state</em>, <em>error state</em>, serta pengiriman data formulir baru (request POST).
+          </p>
+
+          <h5 class="fw-bold mt-4">2. Dokumentasi Checkpoint Praktikum 8</h5>
+          <div class="row g-4 my-3">
+            <div class="col-md-4">
+              <div class="card h-100 border p-3 shadow-sm text-center">
+                <span class="badge bg-primary mb-2 align-self-center px-3 py-1">Checkpoint 1</span>
+                <img src="images/modul8_checkpoint1_home_server.jpg" class="laporan-img" alt="Checkpoint 1 - 50 Resep Server">
+                <h6 class="fw-bold mt-3 mb-1">Data dari Server</h6>
+                <p class="text-muted small">
+                  Indikator loading tampil sebentar, lalu 50 resep dari server DummyJSON ditampilkan pada Home lengkap dengan footer identitas mahasiswa.
+                </p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card h-100 border p-3 shadow-sm text-center">
+                <span class="badge bg-danger mb-2 align-self-center px-3 py-1">Checkpoint 2</span>
+                <img src="images/modul8_checkpoint2_error_view.jpg" class="laporan-img" alt="Checkpoint 2 - ErrorView Timeout">
+                <h6 class="fw-bold mt-3 mb-1">Error State &amp; Retry</h6>
+                <p class="text-muted small">
+                  Tampilan <code>ErrorView</code> dengan ikon <code>wifi_off</code>, pesan kegagalan timeout koneksi, dan tombol "Coba lagi" untuk memuat ulang data.
+                </p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card h-100 border p-3 shadow-sm text-center">
+                <span class="badge bg-success mb-2 align-self-center px-3 py-1">Checkpoint 3</span>
+                <img src="images/modul8_checkpoint3_post_snackbar.jpg" class="laporan-img" alt="Checkpoint 3 - SnackBar ID 51">
+                <h6 class="fw-bold mt-3 mb-1">POST Request &amp; SnackBar</h6>
+                <p class="text-muted small">
+                  Validasi input form Tambah Resep dan konfirmasi penerimaan data oleh server melalui notifikasi SnackBar ber-ID 51.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <h5 class="fw-bold mt-4">3. Ringkasan Pengujian Skenario (Langkah D.1)</h5>
+          <div class="table-responsive my-3">
+            <table class="table table-bordered table-striped align-middle table-check">
+              <thead class="table-dark">
+                <tr>
+                  <th style="width: 50px;" class="text-center">No</th>
+                  <th>Skenario Pengujian</th>
+                  <th>Hasil Pengujian</th>
+                  <th style="width: 90px;" class="text-center">Sesuai?</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="text-center fw-bold">1</td>
+                  <td>Buka aplikasi pertama kali</td>
+                  <td>Indikator loading tampil, lalu 50 resep dari server muncul</td>
+                  <td class="text-center text-success fw-bold">✓</td>
+                </tr>
+                <tr>
+                  <td class="text-center fw-bold">2</td>
+                  <td>Tandai 2 favorit lalu pull-to-refresh</td>
+                  <td>Ikon hati tetap merah dan counter badge tetap 2</td>
+                  <td class="text-center text-success fw-bold">✓</td>
+                </tr>
+                <tr>
+                  <td class="text-center fw-bold">3</td>
+                  <td>Toggle tombol grid di AppBar</td>
+                  <td>Tampilan berganti tanpa memicu request ulang ke server</td>
+                  <td class="text-center text-success fw-bold">✓</td>
+                </tr>
+                <tr>
+                  <td class="text-center fw-bold">4</td>
+                  <td>Mode pesawat aktif lalu restart</td>
+                  <td>ErrorView tampil dengan tombol "Coba lagi"</td>
+                  <td class="text-center text-success fw-bold">✓</td>
+                </tr>
+                <tr>
+                  <td class="text-center fw-bold">5</td>
+                  <td>Kirim resep baru via tombol +</td>
+                  <td>Form tervalidasi dan muncul SnackBar id 51 dari server</td>
+                  <td class="text-center text-success fw-bold">✓</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="d-flex flex-wrap gap-2 mt-4 pt-3 border-top justify-content-between align-items-center">
+            <a href="laporan_appsmobile8.html" class="btn btn-primary" style="width: fit-content; background-color: #fd7e14; border-color: #fd7e14;">
+              <i class="bi bi-box-arrow-up-right me-1"></i> Buka Halaman Penuh Modul 8
+            </a>
+            <div class="d-flex gap-2 flex-wrap">
+              <a href="https://github.com/lalaayyey/2411533019_Kelasb_AppMob_ResepKu" target="_blank"
+                class="btn btn-dark" style="width: fit-content;">
+                <i class="bi bi-github me-1"></i> Lihat Repository GitHub ResepKu
+              </a>
+            </div>
+          </div>
+
+        </div>
+
       </div>
     </div>
   </section>
@@ -2326,7 +2434,7 @@ Route::resource('users', UserController::class);
       const mobileCard = document.getElementById('mobile-detail-card');
       mobileCard.classList.remove('d-none');
 
-      const tabs = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7'];
+      const tabs = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8'];
       const targetTab = tabId || 'm1';
 
       if (targetTab === 'all') {
@@ -2351,7 +2459,8 @@ Route::resource('users', UserController::class);
           'm4': 'Praktikum 4 - Navigasi & Passing Data (Navigator, Konsep Stack, dan Constructor)',
           'm5': 'Praktikum 5 - E-Wallet & Expense Tracker (SQLite, Autentikasi, CRUD & Filter Transaksi)',
           'm6': 'Praktikum 6 - State Management pada Aplikasi ResepKu (setState() dan Provider)',
-          'm7': 'Praktikum 7 - List, Grid, Gambar, dan Asset pada ResepKu'
+          'm7': 'Praktikum 7 - List, Grid, Gambar, dan Asset pada ResepKu',
+          'm8': 'Praktikum 8 - HTTP Request dan Integrasi API pada ResepKu'
         };
         document.getElementById('mobile-detail-title').innerHTML = '<i class="bi bi-phone me-2"></i> ' + names[targetTab];
       }
