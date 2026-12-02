@@ -2375,133 +2375,54 @@ Route::resource('users', UserController::class);
         <!-- CONTENT PRAKTIKUM 9 (MOBILE) -->
         <div id="content-m9" class="laporan-pane d-none">
 
-          <span class="badge bg-dark mb-3 fs-6 px-3 py-2" style="width:fit-content;">Flutter / Persistence</span>
+          <span class="badge bg-dark mb-3 fs-6 px-3 py-2" style="width:fit-content;">Flutter / Local Persistence</span>
           <span class="badge bg-warning text-dark mb-3 fs-6 px-3 py-2" style="width:fit-content;">Modul 9</span>
 
           <h2 class="fw-bold mb-3">Praktikum 9 - Local Storage dan Database pada ResepKu</h2>
-          <p class="text-secondary small mb-4"><strong>Tanggal Praktikum:</strong> November 2026 | <strong>Dosen Pengampu:</strong> Arifan Rahman, M.Kom. | <strong>NIM:</strong> 2411533019 - Adila Bintang</p>
+          <p class="text-secondary small mb-4"><strong>Dosen Pengampu:</strong> Arifan Rahman, M.Kom. | <strong>NIM:</strong> 2411533019 - Adila Bintang</p>
 
-          <h4 class="fw-bold mt-4">1. Deskripsi Praktikum</h4>
+          <h4 class="fw-bold mt-4">1. Ringkasan Modul</h4>
           <p align="justify">
-            Praktikum Modul 9 berfokus pada implementasi persistensi data lokal di aplikasi <strong>ResepKu</strong>. Mahasiswa mempelajari cara menyimpan preferensi tampilan (mode gelap dan tampilan grid) menggunakan <code>SharedPreferencesAsync</code>, menyimpan kumpulan resep favorit secara utuh menggunakan basis data relasional lokal <code>SQLite</code> (via <code>sqflite</code>), serta melakukan migrasi skema tabel basis data bertingkat (<code>onUpgrade</code>) untuk menambahkan fitur catatan pribadi (<em>note</em>) tanpa menghilangkan data pengguna yang telah tersimpan sebelumnya (<em>zero data loss</em>).
+            Praktikum Modul 9 menerapkan penyimpanan lokal persisten pada aplikasi <strong>ResepKu</strong> menggunakan <code>SharedPreferencesAsync</code> untuk preferensi tampilan (mode gelap dan tampilan grid) serta basis data lokal SQLite (<code>sqflite</code>) untuk menyimpan daftar resep favorit secara offline beserta fitur catatan pribadi dan migrasi skema tabel dari versi 1 ke versi 2.
           </p>
 
-          <h4 class="fw-bold mt-4">2. Komparasi SharedPreferencesAsync vs SQLite</h4>
-          <div class="table-responsive my-3">
-            <table class="table table-bordered table-sm align-middle">
-              <thead class="table-dark">
-                <tr>
-                  <th>Aspek</th>
-                  <th>SharedPreferencesAsync</th>
-                  <th>SQLite (sqflite)</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Struktur Data</strong></td>
-                  <td>Key–value pair sederhana (tipe primitif)</td>
-                  <td>Tabel relasional (baris, kolom, tipe data, indeks)</td>
-                </tr>
-                <tr>
-                  <td><strong>Operasi Query</strong></td>
-                  <td>Get/Set berdasarkan key tunggal</td>
-                  <td>SQL Query kompleks, sorting (<code>ORDER BY</code>), filtering (<code>WHERE</code>)</td>
-                </tr>
-                <tr>
-                  <td><strong>Migrasi Skema</strong></td>
-                  <td>Tidak memerlukan migrasi skema</td>
-                  <td>Memerlukan versi database dan <code>onUpgrade</code></td>
-                </tr>
-                <tr>
-                  <td><strong>Penerapan</strong></td>
-                  <td>Preferensi tema (<code>is_dark</code>) &amp; layout (<code>is_grid</code>)</td>
-                  <td>Data resep favorit &amp; catatan pribadi pengguna</td>
-                </tr>
-              </tbody>
-            </table>
+          <h4 class="fw-bold mt-4">2. Dokumentasi Checkpoint</h4>
+          <div class="row g-4 my-3">
+            <div class="col-md-4">
+              <div class="card h-100 border p-3 shadow-sm text-center">
+                <span class="badge bg-primary mb-2 align-self-center px-3 py-1">Checkpoint 1</span>
+                <img src="images/modul9_cp1_home_dark_grid.jpg" class="laporan-img" alt="Checkpoint 1 - Mode Gelap dan Grid">
+                <h6 class="fw-bold mt-3 mb-1">Pengaturan Tersimpan</h6>
+                <p class="text-muted small">
+                  Mode gelap dan tata letak grid tetap aktif setelah aplikasi ditutup dan dibuka kembali melalui <code>SharedPreferencesAsync</code>.
+                </p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card h-100 border p-3 shadow-sm text-center">
+                <span class="badge bg-primary mb-2 align-self-center px-3 py-1">Checkpoint 2</span>
+                <img src="images/modul9_cp2_home_favorit.jpg" class="laporan-img" alt="Checkpoint 2 - Favorit di SQLite">
+                <h6 class="fw-bold mt-3 mb-1">Favorit SQLite (v1)</h6>
+                <p class="text-muted small">
+                  Ikon hati merah pada 3 resep dan badge angka <code>3</code> di AppBar tetap bertahan setelah restart dari database <code>resepku.db</code>.
+                </p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card h-100 border p-3 shadow-sm text-center">
+                <span class="badge bg-primary mb-2 align-self-center px-3 py-1">Checkpoint 3</span>
+                <img src="images/modul9_cp3_favorit_catatan.jpg" class="laporan-img" alt="Checkpoint 3 - Catatan Pribadi v2">
+                <h6 class="fw-bold mt-3 mb-1">Catatan &amp; Migrasi v2</h6>
+                <p class="text-muted small">
+                  Data favorit lama utuh setelah migrasi <code>onUpgrade</code> ke versi 2, dan catatan pribadi seperti <em>"kurangi garam"</em> tersimpan persisten.
+                </p>
+              </div>
+            </div>
           </div>
-
-          <h4 class="fw-bold mt-4">3. Tabel Pengujian Skenario Aplikasi (Langkah D.5)</h4>
-          <div class="table-responsive my-3">
-            <table class="table table-bordered table-striped text-center align-middle">
-              <thead class="table-dark">
-                <tr>
-                  <th style="width: 50px;">No</th>
-                  <th>Skenario Pengujian</th>
-                  <th>Hasil yang Diharapkan</th>
-                  <th style="width: 100px;">Status</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>1</td>
-                  <td class="text-start">Aktifkan mode gelap, tutup dan buka aplikasi</td>
-                  <td class="text-start">Aplikasi langsung tampil gelap tanpa berkedip terang</td>
-                  <td class="text-success fw-bold">✓ Sesuai</td>
-                </tr>
-                <tr>
-                  <td>2</td>
-                  <td class="text-start">Tekan tombol grid di AppBar, tutup dan buka aplikasi</td>
-                  <td class="text-start">Tampilan grid tetap aktif</td>
-                  <td class="text-success fw-bold">✓ Sesuai</td>
-                </tr>
-                <tr>
-                  <td>3</td>
-                  <td class="text-start">Tandai dua resep, tutup dan buka aplikasi</td>
-                  <td class="text-start">Ikon hati dan badge tetap bertahan</td>
-                  <td class="text-success fw-bold">✓ Sesuai</td>
-                </tr>
-                <tr>
-                  <td>4</td>
-                  <td class="text-start">Tulis catatan pada satu favorit, tutup dan buka aplikasi</td>
-                  <td class="text-start">Catatan pribadi tetap ada dan tersimpan di database</td>
-                  <td class="text-success fw-bold">✓ Sesuai</td>
-                </tr>
-                <tr>
-                  <td>5</td>
-                  <td class="text-start">Buka detail resep dari halaman Favorit</td>
-                  <td class="text-start">Bahan dan langkah memasak tampil lengkap secara offline</td>
-                  <td class="text-success fw-bold">✓ Sesuai</td>
-                </tr>
-                <tr>
-                  <td>6</td>
-                  <td class="text-start">Hapus favorit dari halaman Detail</td>
-                  <td class="text-start">Hilang dari halaman Favorit dan badge berkurang</td>
-                  <td class="text-success fw-bold">✓ Sesuai</td>
-                </tr>
-                <tr>
-                  <td>7</td>
-                  <td class="text-start">Mode pesawat, lalu buka halaman Favorit</td>
-                  <td class="text-start">Favorit tetap tampil (data lokal SQLite, tidak butuh internet)</td>
-                  <td class="text-success fw-bold">✓ Sesuai</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <h4 class="fw-bold mt-4">4. Implementasi Latihan Mandiri</h4>
-          <p><strong>Latihan 1: Urutan Favorit yang Tersimpan</strong></p>
-          <p align="justify">Ditambahkan <code>PopupMenuButton</code> di AppBar Favorit untuk memilih pengurutan "Terbaru disimpan" atau "Nama A–Z" yang tersimpan ke SharedPreferences via <code>favorite_sort</code>.</p>
-
-          <p><strong>Latihan 2: Hapus Semua Favorit</strong></p>
-          <p align="justify">Ditambahkan <code>ListTile</code> di halaman Pengaturan yang menampilkan jumlah favorit aktif beserta dialog konfirmasi penghapusan massal permanen.</p>
-
-          <p><strong>Latihan 3: Migrasi ke Versi 3</strong></p>
-          <p align="justify">Skema basis data dinaikkan ke versi 3 dengan kolom <code>cooked_count</code> dan tombol "Sudah dimasak" inkremental.</p>
 
           <div class="d-flex flex-wrap gap-2 mt-4 pt-3 border-top justify-content-between align-items-center">
             <a href="laporan_appsmobile9.html" class="btn btn-primary" style="width: fit-content;">
               <i class="bi bi-box-arrow-up-right me-1"></i> Buka Halaman Penuh Modul 9
-            </a>
-            <div class="d-flex gap-2 flex-wrap">
-              <a href="https://github.com/lalaayyey/2411533019_Kelasb_AppMob_ResepKu" target="_blank"
-                class="btn btn-dark" style="width: fit-content;">
-                <i class="bi bi-github me-1"></i> Lihat Repository GitHub ResepKu
-              </a>
-            </div>
-          </div>
-
-        </div>
             </a>
             <div class="d-flex gap-2 flex-wrap">
               <a href="https://github.com/lalaayyey/2411533019_Kelasb_AppMob_ResepKu" target="_blank"
