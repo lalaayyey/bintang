@@ -1417,6 +1417,9 @@ Route::resource('users', UserController::class);
                 <button class="nav-link" id="tab-btn-m9" onclick="openMobileLaporan('m9')">Praktikum 9</button>
               </li>
               <li class="nav-item">
+                <button class="nav-link" id="tab-btn-m10" onclick="openMobileLaporan('m10')">Praktikum 10</button>
+              </li>
+              <li class="nav-item">
                 <button class="nav-link btn-outline-secondary border" id="tab-btn-m-all"
                   onclick="openMobileLaporan('all')">Semua</button>
               </li>
@@ -2434,6 +2437,68 @@ Route::resource('users', UserController::class);
 
         </div>
 
+        <!-- CONTENT PRAKTIKUM 10 (MOBILE) -->
+        <div id="content-m10" class="laporan-pane d-none">
+
+          <span class="badge bg-dark mb-3 fs-6 px-3 py-2" style="width:fit-content;">Flutter / Animasi, Firebase &amp; Release</span>
+          <span class="badge bg-warning text-dark mb-3 fs-6 px-3 py-2" style="width:fit-content;">Modul 10</span>
+
+          <h2 class="fw-bold mb-3">Praktikum 10 - Animasi, Firebase Authentication, dan APK Rilis pada ResepKu</h2>
+          <p class="text-secondary small mb-4"><strong>Dosen Pengampu:</strong> Arifan Rahman, M.Kom. | <strong>NIM:</strong> 2411533019 - Adila Bintang</p>
+
+          <h4 class="fw-bold mt-4">1. Ringkasan Modul</h4>
+          <p align="justify">
+            Praktikum Modul 10 melengkapi aplikasi <strong>ResepKu</strong> dengan transisi <code>Hero</code> dan <code>AnimatedSwitcher</code> pada daftar, grid, serta halaman detail resep, autentikasi pengguna Email/Password menggunakan Firebase Authentication melalui kontrak <code>AuthService</code> dan <code>AuthGate</code>, pengujian otomatis dengan <code>FakeAuthService</code>, serta pengemasan APK rilis versi <code>1.0.0+10</code> lengkap dengan ikon, izin <code>INTERNET</code>, dan upload keystore.
+          </p>
+
+          <h4 class="fw-bold mt-4">2. Dokumentasi Checkpoint</h4>
+          <div class="row g-4 my-3">
+            <div class="col-md-4">
+              <div class="card h-100 border p-3 shadow-sm text-center">
+                <span class="badge bg-primary mb-2 align-self-center px-3 py-1">Checkpoint 1</span>
+                <img src="images/modul10_cp1_hero_animasi.jpg" class="laporan-img" alt="Checkpoint 1 - Hero Animation">
+                <h6 class="fw-bold mt-3 mb-1">Animasi Hero</h6>
+                <p class="text-muted small">
+                  Foto resep berpindah mulus dari tampilan grid ke halaman detail dengan <code>RecipeHero</code> dan <code>timeDilation = 5.0</code>.
+                </p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card h-100 border p-3 shadow-sm text-center">
+                <span class="badge bg-primary mb-2 align-self-center px-3 py-1">Checkpoint 2</span>
+                <img src="images/modul10_cp2_login_validasi.jpg" class="laporan-img" alt="Checkpoint 2 - LoginPage Firebase Auth">
+                <h6 class="fw-bold mt-3 mb-1">Firebase Auth &amp; Validasi</h6>
+                <p class="text-muted small">
+                  Halaman <em>Masuk ke ResepKu</em> memvalidasi input email/password dan terhubung dengan <code>FirebaseAuthService</code> via <code>AuthGate</code>.
+                </p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card h-100 border p-3 shadow-sm text-center">
+                <span class="badge bg-primary mb-2 align-self-center px-3 py-1">Checkpoint 3</span>
+                <img src="images/modul10_cp3_launcher_ikon.jpg" class="laporan-img" alt="Checkpoint 3 - Ikon ResepKu di Launcher">
+                <h6 class="fw-bold mt-3 mb-1">Ikon &amp; Build Rilis</h6>
+                <p class="text-muted small">
+                  Ikon aplikasi <strong>Resepku</strong> terpasang di launcher perangkat dengan konfigurasi <code>flutter_launcher_icons</code> dan signing rilis.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="d-flex flex-wrap gap-2 mt-4 pt-3 border-top justify-content-between align-items-center">
+            <a href="laporan_appsmobile10.html" class="btn btn-primary" style="width: fit-content;">
+              <i class="bi bi-box-arrow-up-right me-1"></i> Buka Halaman Penuh Modul 10
+            </a>
+            <div class="d-flex gap-2 flex-wrap">
+              <a href="https://github.com/lalaayyey/2411533019_Kelasb_AppMob_ResepKu" target="_blank"
+                class="btn btn-dark" style="width: fit-content;">
+                <i class="bi bi-github me-1"></i> Lihat Repository GitHub ResepKu
+              </a>
+            </div>
+          </div>
+
+        </div>
+
       </div>
     </div>
   </section>
@@ -2499,7 +2564,7 @@ Route::resource('users', UserController::class);
       const mobileCard = document.getElementById('mobile-detail-card');
       mobileCard.classList.remove('d-none');
 
-      const tabs = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8', 'm9'];
+      const tabs = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8', 'm9', 'm10'];
       const targetTab = tabId || 'm1';
 
       if (targetTab === 'all') {
@@ -2526,7 +2591,8 @@ Route::resource('users', UserController::class);
           'm6': 'Praktikum 6 - State Management pada Aplikasi ResepKu (setState() dan Provider)',
           'm7': 'Praktikum 7 - List, Grid, Gambar, dan Asset pada ResepKu',
           'm8': 'Praktikum 8 - HTTP Request dan Integrasi API pada ResepKu',
-          'm9': 'Praktikum 9 - Local Storage dan Database pada ResepKu'
+          'm9': 'Praktikum 9 - Local Storage dan Database pada ResepKu',
+          'm10': 'Praktikum 10 - Animasi, Firebase Authentication, dan APK Rilis pada ResepKu'
         };
         document.getElementById('mobile-detail-title').innerHTML = '<i class="bi bi-phone me-2"></i> ' + names[targetTab];
       }
